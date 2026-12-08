@@ -57,6 +57,7 @@ export default defineConfig({
 					items: [
 						{ label: 'Overview & Strengths', slug: 'keyboard-maestro/overview' },
 						{ label: 'Rock-Solid Remote Pasting (⌥⌘V)', slug: 'keyboard-maestro/paste-to-avd' },
+						{ label: '⚡ Native Swift Text Typer (No Stuck Keys)', slug: 'keyboard-maestro/native-swift-typer' },
 						{ label: 'Microsoft Teams Power Workflows', slug: 'keyboard-maestro/teams-workflows' },
 						{ label: 'Smart Split Macros (macOS vs AVD)', slug: 'keyboard-maestro/context-aware-macros' },
 						{ label: 'Productivity & Routine Utilities', slug: 'keyboard-maestro/utilities' },

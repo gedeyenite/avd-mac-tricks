@@ -53,9 +53,13 @@ In Keyboard Maestro, create a macro in a group set to *Available in all applicat
 
 ## Real-World Examples
 
-### 1. Dual Work Email Expansion (`ctr@` or `eml@`)
+### 1. Dual Work Email & Credential Expansion (`ctr@`, `edu@`, or `eml@`)
 * **When in Windows App (AVD):** Types your official enterprise email (e.g. `first.m.last.civ@army.mil`).
 * **When in macOS (Chrome, Mail):** Types your personal or contractor email (e.g. `yourname@gmail.com`).
+
+:::tip[Avoid Dropped Uppercase & Stuck Option Keys Inside Windows App]
+Inside the **THEN (Windows App)** branch, avoid Keyboard Maestro's built-in `Insert Text by Typing` (which can drop `Shift` on uppercase letters over RDP) and avoid `System Events` `key down option` AppleScripts (which can hang after overnight sleep). Instead, pipe the string through our **[Native Swift Text Typer (`type_avd_text`)](/avd-mac-tricks/keyboard-maestro/native-swift-typer/)** or inject `@` via `type_alt_code 064`!
+:::
 
 ### 2. ISO Date & Timestamp Insertion (`;;date`)
 * **When in Windows App:** Outputs Windows-compatible file naming format: `YYYY-MM-DD` or `YYYYMMDD_HHMM`.

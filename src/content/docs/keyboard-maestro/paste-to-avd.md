@@ -1,6 +1,9 @@
 ---
 title: Rock-Solid Remote Pasting (⌥⌘V)
 description: Fix erratic clipboard pasting over RDP latency, strip formatting and hidden newlines, and paste reliably every time.
+lastMajorUpdate: "2026-12-08"
+updateBadge: "UPDATED"
+updateSummary: "Added recommended Native Swift CoreGraphics typer (type_avd_text) to eliminate post-sleep System Events hangs and dropped Shift keys"
 ---
 
 One of the most persistent annoyances of Azure Virtual Desktop is pasting text from your Mac into a remote application.
@@ -80,11 +83,27 @@ Here is the exact **Keyboard Maestro "Paste from macOS to AVD" macro** that solv
 
 ---
 
-## The Production AppleScript (Special Characters & Alt-Code Injection)
+## Option A (Recommended): Native Swift CoreGraphics Typer (`type_avd_text`)
 
-When typing into remote AVD sessions, shifted symbols (like `!`, `@`, `#`, `$`) can drop their Shift modifier across latency, typing `1`, `2`, `3`, `4` instead. 
+:::tip[Upgrade: Zero Post-Sleep Hangs & Zero Stuck Option Keys]
+If you wake your Mac from overnight sleep and use the legacy AppleScript below, macOS `System Events` can occasionally stall between `key down option` and `key up option`—latching `Option` down system-wide until cleared.
 
-This production script handles this by calculating the ASCII value and typing Windows Alt-codes via `key down option` for problematic symbols:
+Our new **[Native Swift Text Typer (`type_avd_text`)](/avd-mac-tricks/keyboard-maestro/native-swift-typer/)** bypasses `System Events` completely, uses explicit device-dependent Left Shift (`0x00020002`) for uppercase letters and Left Alt (`0x00080020`) + Numpad Alt-codes for shifted symbols, and guarantees modifier release in a Swift `defer` block.
+:::
+
+Once installed via our [one-line Swift installer](/avd-mac-tricks/keyboard-maestro/native-swift-typer/#one-line-compile--install), replace Step 4 (`Execute AppleScript`) with a single **Execute a Shell Script** action:
+
+```bash title="Keyboard Maestro → Execute a Shell Script (Recommended)"
+pbpaste | "$HOME/.config/karabiner/bin/type_avd_text"
+```
+
+---
+
+## Option B (Legacy / Zero-Compile): Production AppleScript (Special Characters & Alt-Code Injection)
+
+When typing into remote AVD sessions without compiling a Swift helper, shifted symbols (like `!`, `@`, `#`, `$`) can drop their Shift modifier across latency, typing `1`, `2`, `3`, `4` instead. 
+
+This AppleScript handles this by calculating the ASCII value and typing Windows Alt-codes via `key down option` for problematic symbols. *(Note: If `System Events` ever hangs after overnight sleep and leaves `Option` stuck, clear it without rebooting using `osascript -e 'tell application "System Events" to key up option'`.)*
 
 ```applescript title="Paste from macOS to AVD.applescript"
 set clipText to (the clipboard as text)

@@ -43,6 +43,7 @@ Together, they form a complete pair:
     </div>
     <ul class="layer-bullets">
       <li><strong>Rock-Solid Pasting (⌥⌘V):</strong> Strips formatting and unrolls text across laggy networks</li>
+      <li><strong>Native Swift Text Typer:</strong> Sleep-safe CoreGraphics helpers (<code>type_avd_text</code> &amp; <code>type_alt_code</code>) that prevent dropped uppercase Shift keys and stuck Option keys</li>
       <li><strong>Smart Split Macros:</strong> Automatically detects whether Mac or Windows App is frontmost</li>
       <li><strong>Microsoft Teams Automation:</strong> One-tap compose box focus, automated status, and meeting muting</li>
       <li><strong>Snippet Expansions:</strong> Instant insertion of emails, signatures, and canned text templates</li>

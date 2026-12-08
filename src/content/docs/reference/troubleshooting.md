@@ -1,9 +1,9 @@
 ---
 title: Troubleshooting & FAQ
 description: Common setup gotchas, macOS accessibility permissions, and frequently asked questions for Windows App power users.
-lastMajorUpdate: "2026-10-22"
+lastMajorUpdate: "2026-12-08"
 updateBadge: "UPDATED"
-updateSummary: "Added YubiKey Purebred enrollment collision fixes and new CAC re-provisioning guidance"
+updateSummary: "Added fixes for post-sleep stuck Option keys, dropped uppercase letters, AVD profile/WAM errors (0x800701B1 / ms-screenclip), and post-reboot Karabiner auto-start"
 ---
 
 :::caution[Workaround Disclaimer & Backup Recommendation]
@@ -82,6 +82,54 @@ These are the most common tripwires encountered when configuring Karabiner-Eleme
 * **The Myth:** Users assume they need to wipe the YubiKey or open an urgent ticket with the Army Enterprise Service Desk (AESD).
 * **The Solution:** No helpdesk ticket or factory reset is needed. Log into AVD using your new CAC, launch the **Purebred Registration** app, open `https://purebred.csd.disa.mil/pb/` -> **My Devices**, click **Generate OTP**, and paste the OTP into the client app to re-bind your keys in seconds.
 * **Complete Guide:** See **[The New CAC Myth & Step-by-Step Self-Service Re-Provisioning](/avd-mac-tricks/hardware/yubikey-purebred/#2-the-new-cac-myth-re-provisioning-without-aesd-or-resets)**.
+
+---
+
+### 8. Keyboard Maestro Macro Hangs After Overnight Sleep & Locks `Option` Down System-Wide
+
+* **Symptom:** After waking your Mac from overnight sleep and triggering a Keyboard Maestro email/symbol expansion inside Windows App, the macro stalls midway. Suddenly, macOS acts as if the <kbd>⌥ Option</kbd> key is permanently held down—pressing `a` launches your `⌥A` Alfred workflow, pressing `e` triggers `⌥E`, and even canceling or quitting Keyboard Maestro does not clear it.
+* **Why it happens:** Legacy AppleScripts that call `tell application "System Events" to key down option ... key up option` rely on AppleEvent IPC to the background `System Events` daemon. After sleep (while Karabiner VirtualHIDDevice and YubiKeys re-enumerate), `System Events` can stall *between* `key down option` and `key up option`. Canceling the macro kills `osascript` before `key up option` runs, leaving macOS WindowServer latched with `Option` held down.
+* **Immediate Fix (No Reboot Required):** Open Terminal and run:
+  ```bash title="Terminal — Release Stuck Option Key Immediately"
+  osascript -e 'tell application "System Events" to key up option'
+  ```
+  *(Or, if you have our native Swift helpers installed: `~/.config/karabiner/bin/type_alt_code --release`.)*
+* **Permanent Fix:** Replace `System Events` AppleScript actions with our **[Native Swift CoreGraphics Text Typers (`type_avd_text` & `type_alt_code`)](/avd-mac-tricks/keyboard-maestro/native-swift-typer/)**, which never call `System Events` and always release modifiers inside a Swift `defer` block.
+
+---
+
+### 9. Text Expansions Type Everything in Lowercase or Trigger Alfred `⌥` Hotkeys
+
+* **Symptom:** A Keyboard Maestro snippet or password macro types `myp2ssw0rd` instead of `MyP@ssw0rd`, or suddenly opens Finder / Activity Monitor mid-typing.
+* **Why it happens:**
+  1. **Dropped Shift:** Keyboard Maestro's built-in `Insert Text by Typing` sends `Shift` too rapidly (or without macOS's device-dependent Left Shift bit `0x00020002`), causing Windows App to drop uppercase letters to lowercase.
+  2. **Top-Row Hotkey Collisions:** Sending `key down option` + top-row digits (`"002D"`, `"064"`) can collide with global Alfred hotkeys like `⌥ + 2` or `⌥ + D`.
+* **The Solution:** Pipe the text via `stdin` to **[`type_avd_text`](/avd-mac-tricks/keyboard-maestro/native-swift-typer/)**, which holds explicit device-dependent Left Shift (`0x00020002`) for uppercase letters and uses true Numpad keycodes (`82–92`) + Left Alt (`0x00080020`) for shifted symbols—eliminating both dropped Shift and Alfred hotkey collisions.
+
+---
+
+### 10. `ms-screenclip://?source=HotKey` Error, Broken Start Search & Teams Sign-In Error `2147942833` (`0x800701B1` / Tag `7q6ch`)
+
+* **Symptom:** Pressing <kbd>⇧⌘S</kbd> suddenly pops up a Windows error saying **`ms-screenclip://?source=HotKey`** *"does not have an app associated with it"*, Windows Start Menu search stops responding, and Microsoft Teams refuses to sign in with **Error `2147942833`** (`0x800701B1`) / **Tag `7q6ch`**.
+* **Good News — Your Karabiner Setup Is NOT Broken:** Seeing `ms-screenclip://?source=HotKey` actually *proves* Karabiner properly translated <kbd>⇧⌘S</kbd> into Windows' native `Win + Shift + S` screenshot hotkey!
+* **Why it happens:** HRESULT `0x800701B1` translates to `ERROR_NO_SUCH_DEVICE`. In AVD/FSLogix environments, your Windows user profile and AppX registry live on a mounted virtual profile container. When that profile disk hits an I/O disconnect or lock, three things break simultaneously:
+  1. **Web Account Manager (WAM) Token Broker** loses access to cached tokens → Teams throws `7q6ch` / `2147942833`.
+  2. **SearchHost** locks up → Windows Start Search stops working.
+  3. **AppX Package Registry** desyncs → Windows forgets `ms-screenclip:` belongs to Snipping Tool.
+* **The Solution (Do NOT Change Any Mac Configs):**
+  1. Perform a **true Windows Sign Out** inside the VM (**Start → User icon → Sign out**, or <kbd>Ctrl</kbd> + <kbd>Alt</kbd> + <kbd>End</kbd> → **Sign out**). *Do not just click the red X to close the remote window*—disconnecting leaves the corrupted profile lock intact.
+  2. **Wait 30–60 seconds** so the AVD broker cleanly detaches and flushes your FSLogix profile container.
+  3. Reconnect and log back in. Teams, Start Search, and Snipping Tool (<kbd>⇧⌘S</kbd>) will all return to normal immediately.
+
+---
+
+### 11. `⌘A`, `⌘C`, and `⌘V` Stop Working Inside Windows App After a Mac Reboot or macOS Update
+
+* **Symptom:** Shortcuts that worked yesterday suddenly stop working inside Windows App right after restarting your Mac.
+* **Why it happens:** `Karabiner-Console-User-Server` did not auto-start after login (macOS point updates occasionally toggle off background login items).
+* **The Solution:**
+  1. Launch **Karabiner-Elements** from Applications or Alfred to restore shortcuts immediately.
+  2. Open **System Settings → General → Login Items & Extensions** and verify **Karabiner-Elements** is toggled **ON** under *Allow in the Background* so it persists across future reboots.
 
 ---
 

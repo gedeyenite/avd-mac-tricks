@@ -1,9 +1,9 @@
 ---
 title: Downloadable JSON & Recipes
 description: Grab the raw configuration files, JSON modifications, and macro recipes.
-lastMajorUpdate: "2026-10-14"
+lastMajorUpdate: "2026-12-08"
 updateBadge: "UPDATED"
-updateSummary: "Added SoundSource and Alfred 6 Autumn 2026 upgrade terms to recommended apps"
+updateSummary: "Added Native Swift CoreGraphics Typing Helpers (type_avd_text & type_alt_code) with one-line local compile installer"
 ---
 
 Everything in this guide is available as raw, open configuration files.
@@ -81,7 +81,26 @@ Once installed, ensure your Karabiner configuration contains the overlay shortcu
 
 ---
 
-## 4. Recommended macOS Power User Apps
+## 4. Native Swift AVD Typing Helpers (`type_avd_text` & `type_alt_code`)
+
+Zero-dependency native CoreGraphics Swift tools that replace `System Events` AppleScripts for remote pasting, emails, and mixed-case text expansions inside Windows App—eliminating post-sleep stuck `Option` keys and dropped uppercase `Shift` letters.
+
+* **Full Guide & Usage Recipes:** [Native Swift Text Typer (No Stuck Keys)](/avd-mac-tricks/keyboard-maestro/native-swift-typer/)
+* **Open-Source Swift Files:**
+  * [type_avd_text.swift](/avd-mac-tricks/tools/type_avd_text.swift) — Universal `stdin` CoreGraphics text typer with explicit Left Shift (`0x00020002`), Left Alt (`0x00080020`) + Numpad Alt-codes, and guaranteed `defer` modifier release
+  * [type_alt_code.swift](/avd-mac-tricks/tools/type_alt_code.swift) — Single-symbol Windows Alt-code injector (`type_alt_code 064` for `@`) plus `--release` emergency modifier unsticker
+
+### One-Line Compile & Install
+
+Downloads both `.swift` source files and compiles native binaries directly into `~/.config/karabiner/bin/` (matching your Mac's architecture with zero Gatekeeper quarantine):
+
+```bash title="Terminal"
+curl -fsSL https://raw.githubusercontent.com/gedeyenite/avd-mac-tricks/master/public/install-avd-typers.sh | bash
+```
+
+---
+
+## 5. Recommended macOS Power User Apps
 
 These are the primary apps referenced throughout our workarounds and guides, including their pricing models, tiers, and licensing (all prices listed in **US$**):
 
