@@ -127,7 +127,7 @@ EOF
 Want your remote clipboard paste macro to be completely immune to overnight sleep hangs and dropped uppercase letters? Swap the `Execute AppleScript` step in **`Paste from macOS to AVD`** with this one-line **Execute a Shell Script** action:
 
 ```bash title="Keyboard Maestro → Execute a Shell Script"
-pbpaste | "$HOME/.config/karabiner/bin/type_avd_text"
+pbpaste | "$HOME/.config/karabiner/bin/type_avd_text" --keep-newline --delay-ms 10
 ```
 
 * Automatically turns newlines into safe <kbd>Shift</kbd> + <kbd>Enter</kbd> so multi-line snippets never execute early in Teams chats or Windows terminals.

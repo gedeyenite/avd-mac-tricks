@@ -48,16 +48,16 @@ To get around that, I use a dedicated **Keyboard Maestro "Paste from macOS to AV
 
   <div class="diagram-layer theme-sky">
     <div class="layer-top">
-      <h4 class="layer-title">Step 3: Pause Until Modifiers Are UP</h4>
+      <h4 class="layer-title">Step 3: Pause Until ⌥ + ⌘ Are Released</h4>
       <span class="layer-tag tag-sky">Race Condition Guard</span>
     </div>
     <ul class="layer-bullets">
-      <li>Pauses execution until physical <code>Ctrl</code>, <code>Shift</code>, <code>Command</code>, and <code>Option</code> are fully released</li>
+      <li>Waits until physical <kbd>⌥ Option</kbd> and <kbd>⌘ Command</kbd> are up so trigger modifiers don't collide with injected keystrokes</li>
     </ul>
   </div>
 
   <div class="diagram-connector">
-    <span class="connector-label">Execute low-latency keystroke injection</span>
+    <span class="connector-label">Execute native CoreGraphics keystroke injection</span>
     <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
       <line x1="12" y1="5" x2="12" y2="19"></line>
       <polyline points="19 12 12 19 5 12"></polyline>
@@ -66,13 +66,13 @@ To get around that, I use a dedicated **Keyboard Maestro "Paste from macOS to AV
 
   <div class="diagram-layer theme-emerald">
     <div class="layer-top">
-      <h4 class="layer-title">Step 4: Execute AppleScript Automation</h4>
-      <span class="layer-tag tag-emerald">Keystroke Injection</span>
+      <h4 class="layer-title">Step 4: Pipe Clipboard to <code>type_avd_text</code></h4>
+      <span class="layer-tag tag-emerald">Native Swift CoreGraphics</span>
     </div>
     <ul class="layer-bullets">
-      <li>Releases any stuck modifier states in the remote session</li>
-      <li>Normalizes line breaks to LF and types characters with micro-delays</li>
-      <li>Injects Windows Alt-codes via <kbd>⌥ Option</kbd> for shifted symbols (<code>!@#$%^&*()_+{}:"&lt;&gt;?|~`</code>)</li>
+      <li>Runs <code>pbpaste | "$HOME/.config/karabiner/bin/type_avd_text" --keep-newline --delay-ms 10</code></li>
+      <li>Never touches <code>System Events</code> (immune to post-sleep IPC hangs or stuck legacy AppleScripts)</li>
+      <li>Uses explicit Left Shift (<code>0x00020002</code>) for uppercase and Left Alt + Numpad Alt-codes for shifted symbols, with guaranteed modifier cleanup on exit</li>
     </ul>
   </div>
 </div>
@@ -82,16 +82,21 @@ To get around that, I use a dedicated **Keyboard Maestro "Paste from macOS to AV
 ## Option A (Recommended): Native Swift CoreGraphics Typer (`type_avd_text`)
 
 :::tip[Why I Switched Off System Events AppleScript]
-After waking my Mac from overnight sleep, the older `System Events` AppleScript below occasionally stalled between `key down option` and `key up option`—leaving `Option` stuck down across all of macOS until cleared.
+Two real-world headaches finally made me drop `System Events` completely for <kbd>⌥⌘V</kbd>:
+1. **Post-sleep stuck `Option` keys:** After waking from overnight sleep, `System Events` could stall between `key down option` and `key up option`, latching `Option` down across all of macOS.
+2. **Unrelated `System Events` deadlocks:** Even a completely unrelated legacy AppleScript (for example, an old Alfred workflow polling macOS's retired *System Preferences* in a `repeat until` loop) can starve `System Events` system-wide and silently queue up every <kbd>⌥⌘V</kbd> paste until killed.
 
-The **[Native Swift Text Typer (`type_avd_text`)](/avd-mac-tricks/keyboard-maestro/native-swift-typer/)** skips `System Events` completely, uses explicit Left Shift (`0x00020002`) for uppercase letters and Left Alt (`0x00080020`) + Numpad Alt-codes for shifted symbols, and always releases modifiers in a Swift `defer` block.
+The **[Native Swift Text Typer (`type_avd_text`)](/avd-mac-tricks/keyboard-maestro/native-swift-typer/)** skips `System Events` altogether, preserves uppercase letters via explicit Left Shift (`0x00020002`) and shifted symbols via Left Alt (`0x00080020`) + Numpad Alt-codes, and always releases modifiers in a Swift `defer` block.
 :::
 
-Once installed with the [one-line Swift installer](/avd-mac-tricks/keyboard-maestro/native-swift-typer/#one-line-compile--install), swap Step 4 (`Execute AppleScript`) for a single **Execute a Shell Script** action:
+Once installed with the [one-line Swift installer](/avd-mac-tricks/keyboard-maestro/native-swift-typer/#one-line-compile--install), Step 4 is a single **Execute a Shell Script** action (this is also what ships in the updated [Windows-AVD-Universal.kmmacros](/avd-mac-tricks/macros/Windows-AVD-Universal.kmmacros) download):
 
 ```bash title="Keyboard Maestro → Execute a Shell Script (Recommended)"
-pbpaste | "$HOME/.config/karabiner/bin/type_avd_text"
+pbpaste | "$HOME/.config/karabiner/bin/type_avd_text" --keep-newline --delay-ms 10
 ```
+
+* `--keep-newline` preserves intentional trailing line breaks in copied clipboard snippets.
+* `--delay-ms 10` speeds up longer clipboard pastes while remaining steady over RDP. *(Bump back to `15` or `20` on higher-latency VPN connections.)*
 
 ---
 

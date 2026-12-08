@@ -85,6 +85,7 @@ These are the snags I have actually hit—or seen come up repeatedly—while run
   ```
   *(Or, if you have the native Swift helpers installed: `~/.config/karabiner/bin/type_alt_code --release`.)*
 * **Permanent Fix:** Replace `System Events` AppleScript actions with the **[Native Swift CoreGraphics Text Typers (`type_avd_text` & `type_alt_code`)](/avd-mac-tricks/keyboard-maestro/native-swift-typer/)**, which never call `System Events` and always release modifiers inside a Swift `defer` block.
+* **Bonus Gotcha — Silent `⌥⌘V` Queue Deadlocks:** If a `System Events`-based macro stops doing anything at all (no error, no typing), check for a runaway legacy AppleScript starving `System Events`—for instance, an older Alfred workflow stuck in a `repeat until` loop looking for macOS's retired *System Preferences* instead of *System Settings*. Inspect running scripts with `ps aux | grep osascript` (and kill any queued paste jobs *before* killing the stuck script so they don't dump your clipboard multiple times at once). Switching `Paste from macOS to AVD` to `type_avd_text` makes it completely immune to this.
 
 ---
 

@@ -47,7 +47,7 @@
 									<key>ModifiersDown</key>
 									<integer>0</integer>
 									<key>ModifiersUp</key>
-									<integer>4864</integer>
+									<integer>2304</integer>
 								</dict>
 							</array>
 							<key>ConditionListMatch</key>
@@ -94,7 +94,7 @@
 					</dict>
 					<dict>
 						<key>ActionUID</key>
-						<integer>62788</integer>
+						<integer>790115</integer>
 						<key>DisplayKind</key>
 						<string>None</string>
 						<key>HonourFailureSettings</key>
@@ -106,65 +106,13 @@
 							<string>9999</string>
 						</array>
 						<key>MacroActionType</key>
-						<string>ExecuteAppleScript</string>
+						<string>ExecuteShellScript</string>
 						<key>Path</key>
 						<string></string>
+						<key>Source</key>
+						<string>Nothing</string>
 						<key>Text</key>
-						<string>set clipText to (the clipboard as text)
-
--- Normalize line breaks to LF
-set AppleScript's text item delimiters to return &amp; linefeed
-set clipItems to text items of clipText
-set AppleScript's text item delimiters to linefeed
-set clipText to clipItems as text
-
-set AppleScript's text item delimiters to return
-set clipItems to text items of clipText
-set AppleScript's text item delimiters to linefeed
-set clipText to clipItems as text
-set AppleScript's text item delimiters to ""
-
--- Release any stuck modifier keys
-tell application "System Events"
-	key up shift
-	key up option
-	key up control
-	key up command
-end tell
-
--- Problematic characters in AVD that require Alt codes
-set problemChars to "!@#$%^&amp;*()_+{}:\"&lt;&gt;?|~`"
-
-repeat with i from 1 to count of characters in clipText
-	set currentChar to character i of clipText
-	set asciiNum to id of currentChar
-	
-	tell application "System Events"
-		if asciiNum is 10 then
-			-- Shift + Enter for new lines
-			key down shift
-			key code 36
-			key up shift
-			delay 0.02
-		else if problemChars contains currentChar then
-			-- Fast Alt-code injection for shifted/special characters
-			set numStr to asciiNum as text
-			if asciiNum &lt; 100 then
-				set altCode to "0" &amp; numStr
-			else
-				set altCode to numStr
-			end if
-			
-			key down option
-			keystroke altCode
-			key up option
-			delay 0.005
-		else
-			-- Direct keystroke for regular letters, numbers, spaces, and unshifted punctuation
-			keystroke currentChar
-		end if
-	end tell
-end repeat</string>
+						<string>pbpaste | "$HOME/.config/karabiner/bin/type_avd_text" --keep-newline --delay-ms 10</string>
 						<key>TimeOutAbortsMacro</key>
 						<true/>
 						<key>TrimResults</key>
