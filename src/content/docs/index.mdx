@@ -1,98 +1,99 @@
 ---
-title: "AVD (Windows App) on macOS"
-description: Advanced Tips & Tricks for the Mac Power User.
+title: "AVD on macOS — Field Notes"
+description: Personal notes, Karabiner-Elements configs, and Keyboard Maestro recipes for running Microsoft Windows App (AVD) comfortably on a Mac.
 template: splash
 hero:
-  title: "AVD (Windows App) on macOS"
-  tagline: "The definitive guide to making Microsoft Windows App & Azure Virtual Desktop work seamlessly on macOS. Zero-to-hero onboarding for government telework, low-level DriverKit keyboard harmonizing, and advanced productivity automations."
+  title: "Making Windows App Feel Like a Mac"
+  tagline: "Practical notes, Karabiner-Elements rules, and Keyboard Maestro workarounds for anyone living inside Azure Virtual Desktop on macOS."
   actions:
-    - text: 🐣 Zero to Remote Work (Beginner Guide)
+    - text: Start Here (Beginner Guide)
       link: /avd-mac-tricks/getting-started/weak-kneed-guide/
-      icon: rocket
-      variant: primary
-    - text: ⚡ Power User Setup (Karabiner)
-      link: /avd-mac-tricks/karabiner/complete-config/
       icon: right-arrow
+      variant: primary
+    - text: Karabiner Config
+      link: /avd-mac-tricks/karabiner/complete-config/
       variant: secondary
-    - text: 📥 Download Configs
+    - text: Downloads
       link: /avd-mac-tricks/reference/downloads/
-      icon: document
       variant: minimal
 ---
 
 import { Card, CardGrid } from '@astrojs/starlight/components';
 
-<div class="diagram-split" style="margin: 2rem 0 2.5rem;">
-  <div class="split-card tip-card" style="padding: 1.5rem; display: flex; flex-direction: column;">
-    <div style="font-size: 0.75rem; font-weight: 800; color: #38bdf8; letter-spacing: 0.08em; text-transform: uppercase; margin-bottom: 0.5rem;">TRACK 1 • THE BEGINNER ROADMAP</div>
-    <h3 style="margin: 0 0 0.5rem 0; font-size: 1.25rem; font-weight: 800; color: var(--sl-color-white);">🐣 "I Just Need to Get Connected"</h3>
-    <p style="font-size: 0.88rem; line-height: 1.5; color: var(--sl-color-gray-2); margin-bottom: 1.25rem; flex-grow: 1;">
-      You love your Mac and just need to telework for the Army, DoD, or federal agency. Zero code, zero terminal commands. Hardware essentials, App Store installation, workspace feeds, and instant display/audio fixes.
+<div class="editorial-note">
+  <h2>Why I Built This</h2>
+  <p>
+    I love working on a Mac, and for my day job I spend most of my hours connected to a DoD/government Azure Virtual Desktop through Microsoft's Windows App. Out of the box, that combination can be maddening: tapping <kbd>⌘ Command</kbd> pops the Windows Start menu right in the middle of a Teams chat, <kbd>⌘C</kbd>/<kbd>⌘V</kbd> fights your muscle memory, <kbd>⌘+Tab</kbd> leaves the remote session, and AirPods audio refuses to switch mid-call.
+  </p>
+  <p>
+    I am not a professional developer. I have spent years tinkering with Keyboard Maestro and Alfred, and I use the Antigravity app with Gemini to help me write and debug the deeper Karabiner DriverKit rules and small Swift helpers whenever something annoys me enough to fix it. I put these notes online so I have one clean place to keep everything—and in case another Mac user stuck in AVD finds them useful.
+  </p>
+</div>
+
+<div class="diagram-split" style="margin: 1.5rem 0 2rem;">
+  <div class="split-card tip-card" style="padding: 1.35rem; display: flex; flex-direction: column;">
+    <div class="editorial-kicker">Track 1 — Getting Connected</div>
+    <h3 style="margin: 0 0 0.5rem 0; font-size: 1.15rem; font-weight: 700;">"I just need to log into AVD from my Mac"</h3>
+    <p style="font-size: 0.9rem; line-height: 1.6; color: var(--sl-color-gray-2); margin-bottom: 1.15rem; flex-grow: 1;">
+      No code and no terminal commands. Just the CAC readers and adapters that actually work, installing Windows App from the Mac App Store, adding your workspace feed, and fixing Retina scaling and AirPods audio.
     </p>
-    <a href="/avd-mac-tricks/getting-started/weak-kneed-guide/" class="app-store-btn" style="text-align: center; display: block;">
-      Start The "Weak-Kneed" Guide →
+    <a href="/avd-mac-tricks/getting-started/weak-kneed-guide/" class="app-store-btn" style="text-align: center;">
+      Read The "Weak-Kneed" Guide →
     </a>
   </div>
 
-  <div class="split-card success-card" style="padding: 1.5rem; display: flex; flex-direction: column;">
-    <div style="font-size: 0.75rem; font-weight: 800; color: #4ade80; letter-spacing: 0.08em; text-transform: uppercase; margin-bottom: 0.5rem;">TRACK 2 • THE POWER USER WORKSHOP</div>
-    <h3 style="margin: 0 0 0.5rem 0; font-size: 1.25rem; font-weight: 800; color: var(--sl-color-white);">⚡ "Fix My Broken Keyboard Shortcuts"</h3>
-    <p style="font-size: 0.88rem; line-height: 1.5; color: var(--sl-color-gray-2); margin-bottom: 1.25rem; flex-grow: 1;">
-      You are already connected to AVD, but Windows App is driving you crazy. Left Command opens the Start menu, ⌘C/⌘V doesn't work, and ⌘+Tab is broken. Fix it all at the DriverKit kernel level.
+  <div class="split-card success-card" style="padding: 1.35rem; display: flex; flex-direction: column;">
+    <div class="editorial-kicker">Track 2 — Fixing Keyboard Friction</div>
+    <h3 style="margin: 0 0 0.5rem 0; font-size: 1.15rem; font-weight: 700;">"I'm connected, but the shortcuts are driving me crazy"</h3>
+    <p style="font-size: 0.9rem; line-height: 1.6; color: var(--sl-color-gray-2); margin-bottom: 1.15rem; flex-grow: 1;">
+      Left Command keeps opening the Start menu, copy/paste feels backwards, and window snapping doesn't work like a Mac. This is my complete Karabiner-Elements config and Keyboard Maestro toolkit.
     </p>
-    <a href="/avd-mac-tricks/karabiner/complete-config/" class="app-store-btn" style="text-align: center; display: block; background: #059669;">
-      View Complete Karabiner Config →
+    <a href="/avd-mac-tricks/karabiner/complete-config/" class="app-store-btn btn-secondary" style="text-align: center;">
+      Grab the Karabiner Config →
     </a>
   </div>
 </div>
 
-<div class="diagram-container" style="margin: 0 0 2.5rem; padding: 1.5rem 1.75rem; background: linear-gradient(135deg, rgba(30, 41, 59, 0.75) 0%, rgba(15, 23, 42, 0.95) 100%); border: 1px solid rgba(168, 85, 247, 0.35); display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 1.25rem;">
+<div class="editorial-spotlight">
   <div style="flex: 1 1 340px;">
-    <div style="display: flex; align-items: center; gap: 0.6rem; margin-bottom: 0.35rem;">
-      <span class="live-pill" style="background: rgba(168, 85, 247, 0.2); color: #c084fc; border-color: rgba(168, 85, 247, 0.4);">LIVE INTERACTIVE SIMULATOR</span>
-      <span style="font-size: 0.75rem; color: var(--sl-color-gray-3);"><kbd>⌘ + ?</kbd></span>
-    </div>
-    <h3 style="margin: 0 0 0.35rem 0; font-size: 1.2rem; font-weight: 800; color: var(--sl-color-white);">Interactive Shortcuts HUD Overlay</h3>
-    <p style="margin: 0; font-size: 0.88rem; color: var(--sl-color-gray-2); line-height: 1.5;">
-      Test drive all macOS-to-Windows keyboard translations directly in your browser. Search combinations in real-time or simulate the floating Heads-Up Display before touching any configs.
+    <div class="editorial-kicker">Quick Reference • <kbd>⌘ + ?</kbd></div>
+    <h3 style="margin: 0 0 0.35rem 0; font-size: 1.12rem; font-weight: 700;">Interactive Shortcuts Cheat Sheet</h3>
+    <p style="margin: 0; font-size: 0.9rem; color: var(--sl-color-gray-2); line-height: 1.55;">
+      Preview every Mac-to-Windows shortcut mapping right in your browser, or install the lightweight floating overlay I summon over full-screen AVD with <kbd>⌘ + ?</kbd>.
     </p>
   </div>
   <div style="flex-shrink: 0;">
-    <a href="/avd-mac-tricks/reference/cheat-sheet/" class="graduation-card-btn" style="background: rgba(168, 85, 247, 0.25); color: #c084fc !important; border-color: rgba(168, 85, 247, 0.5); padding: 0.75rem 1.25rem; font-size: 0.92rem;">
-      Launch Cheat Sheet Simulator →
+    <a href="/avd-mac-tricks/reference/cheat-sheet/" class="app-store-btn btn-secondary">
+      Open Cheat Sheet →
     </a>
   </div>
 </div>
 
-:::note[Admin Disclaimer & Acknowledgement]
-The admin for this site is **NOT a developer**. I am using the **Antigravity app**, coupled with a **Pro Gemini subscription**, to vibe-code most of the Karabiner-Elements modifications that require system-level DriverKit tweaking. While I am well-versed in creating complex workarounds using **Keyboard Maestro**, I leverage Gemini to brainstorm and generate the cleanest, most efficient macros possible.
-:::
-
-## What This Guide Solves
+## What's in These Notes
 
 <CardGrid>
-  <Card title="No More Focus Stealing" icon="warning">
-    Fix the dreaded bug where pressing <kbd>⌘ Cmd</kbd> sends `Win Down`/`Win Up`, popping the Windows Start menu and pulling focus out of active Teams chats and Excel cells.
-    <p class="card-link"><a href="/avd-mac-tricks/karabiner/command-to-control/">Explore Left vs Right Command Split →</a></p>
+  <Card title="Stop the Start Menu Pop-Up">
+    Split physical <kbd>Left ⌘</kbd> (mapped to Windows <kbd>Ctrl</kbd> with lazy release) from <kbd>Right ⌘</kbd> (kept as the real Windows key), so tapping Command never steals focus again.
+    <p class="card-link"><a href="/avd-mac-tricks/karabiner/command-to-control/">Left vs. Right Command split →</a></p>
   </Card>
-  <Card title="Native Mac Muscle Memory" icon="laptop">
-    Keep using <kbd>⌘C</kbd>, <kbd>⌘V</kbd>, <kbd>⌘Z</kbd>, and <kbd>⌘A</kbd> inside Windows, while keeping physical <kbd>Right ⌘</kbd> for the native Windows key.
-    <p class="card-link"><a href="/avd-mac-tricks/karabiner/complete-config/">View Full Karabiner Config & Rules →</a></p>
+  <Card title="Keep Your Mac Muscle Memory">
+    Use <kbd>⌘C</kbd>, <kbd>⌘V</kbd>, <kbd>⌘Z</kbd>, <kbd>⌘A</kbd>, and <kbd>⌘S</kbd> naturally inside Windows while keeping <kbd>Right ⌘</kbd> for <kbd>Win + E</kbd>, <kbd>Win + R</kbd>, and Start search.
+    <p class="card-link"><a href="/avd-mac-tricks/karabiner/complete-config/">View the full Karabiner config →</a></p>
   </Card>
-  <Card title="Window Snapping & Switching" icon="random">
-    Snap Windows to screen edges with <kbd>⌘ + Arrows</kbd>, hop multi-monitor setups with <kbd>⇧ + ⌘ + Arrows</kbd>, and switch open apps with <kbd>⌘ + Tab</kbd> without breaking browser tabs.
-    <p class="card-link"><a href="/avd-mac-tricks/karabiner/window-snapping/">Read Window Snapping Guide →</a></p>
+  <Card title="Window Snapping & App Switching">
+    Snap Windows 11 apps with <kbd>⌘ + Arrows</kbd>, throw windows across monitors with <kbd>⇧ + ⌘ + Arrows</kbd>, and switch Windows apps with <kbd>⌘ + Tab</kbd>.
+    <p class="card-link"><a href="/avd-mac-tricks/karabiner/window-snapping/">Window snapping rules →</a></p>
   </Card>
-  <Card title="macOS Global Pass-Throughs" icon="external">
-    Summon **Alfred** (<kbd>⌘ + Space</kbd>), **Todoist Quick Add** (<kbd>Ctrl + Space</kbd>), and **CleanShot X** even when focused deep inside a full-screen remote desktop session.
-    <p class="card-link"><a href="/avd-mac-tricks/karabiner/global-passthrough/">Configure Third-Party App Passthroughs →</a></p>
+  <Card title="Keep macOS Global Hotkeys Working">
+    Pass <kbd>⌘ + Space</kbd> (Alfred), <kbd>Ctrl + Space</kbd> (Todoist), CleanShot X, and Apple Music controls straight through to macOS even while Windows App is full-screen.
+    <p class="card-link"><a href="/avd-mac-tricks/karabiner/global-passthrough/">Global pass-throughs →</a></p>
   </Card>
-  <Card title="Keyboard Maestro Power Suite" icon="puzzle">
-    Automate rock-solid remote pasting (<kbd>⌥⌘V</kbd>), Teams compose routines, text expansion snippets, and context-aware macros that adapt based on whether Mac or Windows is frontmost.
-    <p class="card-link"><a href="/avd-mac-tricks/keyboard-maestro/overview/">Browse Macro Recipes & Suites →</a></p>
+  <Card title="Keyboard Maestro & Swift Helpers">
+    Paste text reliably across RDP lag with <kbd>⌥⌘V</kbd>, avoid stuck Option keys and dropped uppercase letters with my native Swift typers, and build split Mac/AVD snippets.
+    <p class="card-link"><a href="/avd-mac-tricks/keyboard-maestro/overview/">Browse Keyboard Maestro recipes →</a></p>
   </Card>
-  <Card title="Free Forever & Community Driven" icon="comment">
-    100% static, fast, and unmetered with user-submitted tips, open configuration recipes, and community discussion on every page.
-    <p class="card-link"><a href="/avd-mac-tricks/reference/community-tips/">Browse Community Tips & Contributors →</a></p>
+  <Card title="Hardware, Audio & Troubleshooting">
+    Real-world notes on routing AirPods with SoundSource, enrolling YubiKeys via DISA Purebred without calling AESD, Retina scaling, and fixing common AVD hiccups.
+    <p class="card-link"><a href="/avd-mac-tricks/reference/troubleshooting/">Troubleshooting & FAQ →</a></p>
   </Card>
 </CardGrid>

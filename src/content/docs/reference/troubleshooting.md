@@ -1,24 +1,14 @@
 ---
 title: Troubleshooting & FAQ
-description: Common setup gotchas, macOS accessibility permissions, and frequently asked questions for Windows App power users.
+description: Common setup gotchas, macOS accessibility permissions, and real-world fixes I have run into while using Windows App on a Mac.
 lastMajorUpdate: "2026-12-08"
 updateBadge: "UPDATED"
 updateSummary: "Added fixes for post-sleep stuck Option keys, dropped uppercase letters, AVD profile/WAM errors (0x800701B1 / ms-screenclip), and post-reboot Karabiner auto-start"
 ---
 
-:::caution[Workaround Disclaimer & Backup Recommendation]
-**Your Mileage May Vary (YMMV):** There are numerous intricacies across different macOS versions, hardware models, external keyboard layouts, and corporate virtualization policies. **We cannot guarantee that every macro or rule will work identically in every user environment.**
+## Part 1: Setup & Real-World Gotchas
 
-**Always back up your previous working states first** before importing new configurations:
-* **Karabiner-Elements:** Duplicate or make a backup copy of your `~/.config/karabiner/` directory before enabling new complex modifications.
-* **Keyboard Maestro:** Select **File > Export > Export All Macros as Archive…** in Keyboard Maestro before importing new `.kmmacros` bundles.
-:::
-
----
-
-## Part 1: Setup & Post-Install Gotchas
-
-These are the most common tripwires encountered when configuring Karabiner-Elements, Keyboard Maestro, and Windows App for the first time.
+These are the snags I have actually hit—or seen come up repeatedly—while running Karabiner-Elements, Keyboard Maestro, and Windows App on macOS.
 
 ### 1. Left Command is Still Opening the Windows Start Menu
 
@@ -63,7 +53,7 @@ These are the most common tripwires encountered when configuring Karabiner-Eleme
 * **Symptom:** Connecting your AirPods after launching Windows App leaves audio blasting through MacBook speakers or silent in remote Teams meetings.
 * **Why it happens:** Windows App captures macOS CoreAudio sinks at launch and does not dynamically bind to newly connected Bluetooth devices mid-session.
 * **The Solution:** Use **SoundSource** to force per-app redirection (`Windows App` -> `AirPods`).
-* **Complete Guide:** See our full troubleshooting breakdown, buffer latency recommendations, and Friendly Streaming workaround in the **[AirPods Routing with SoundSource](/avd-mac-tricks/hardware/airpods-soundsource/)** guide.
+* **Complete Guide:** See my full troubleshooting breakdown, buffer latency notes, and Friendly Streaming workaround in the **[AirPods Routing with SoundSource](/avd-mac-tricks/hardware/airpods-soundsource/)** guide.
 
 ---
 
@@ -93,8 +83,8 @@ These are the most common tripwires encountered when configuring Karabiner-Eleme
   ```bash title="Terminal — Release Stuck Option Key Immediately"
   osascript -e 'tell application "System Events" to key up option'
   ```
-  *(Or, if you have our native Swift helpers installed: `~/.config/karabiner/bin/type_alt_code --release`.)*
-* **Permanent Fix:** Replace `System Events` AppleScript actions with our **[Native Swift CoreGraphics Text Typers (`type_avd_text` & `type_alt_code`)](/avd-mac-tricks/keyboard-maestro/native-swift-typer/)**, which never call `System Events` and always release modifiers inside a Swift `defer` block.
+  *(Or, if you have the native Swift helpers installed: `~/.config/karabiner/bin/type_alt_code --release`.)*
+* **Permanent Fix:** Replace `System Events` AppleScript actions with the **[Native Swift CoreGraphics Text Typers (`type_avd_text` & `type_alt_code`)](/avd-mac-tricks/keyboard-maestro/native-swift-typer/)**, which never call `System Events` and always release modifiers inside a Swift `defer` block.
 
 ---
 
@@ -141,7 +131,7 @@ These are the most common tripwires encountered when configuring Karabiner-Eleme
 
 ### Q: What if my corporate Mac MDM locks down DriverKit or kernel extensions?
 **A:** Karabiner-Elements relies on Apple's modern **DriverKit VirtualHIDDevice** system extension. If your organization's MDM profile strictly blocks all system extensions, Karabiner will not be able to install its virtual driver.
-* In that scenario, you can still use our **Keyboard Maestro macro suite** (which only requires standard macOS Accessibility permissions), though low-level modifier suppression (such as raw physical Command-to-Control splitting) requires DriverKit.
+* In that scenario, you can still use my **Keyboard Maestro macros** (which only need standard macOS Accessibility permissions), though low-level modifier splitting (Left vs. Right Command) requires DriverKit.
 
 ### Q: Can I use these workarounds with Citrix Workspace, VMware Horizon, or Amazon WorkSpaces?
 **A:** Yes! The core HID problem and solution are identical across almost all remote desktop clients on macOS. 
@@ -151,5 +141,5 @@ These are the most common tripwires encountered when configuring Karabiner-Eleme
 **A:** No. By mapping physical **Left Command** to emit **Control** inside the Windows App bundle, your natural Mac muscle memory (<kbd>⌘C</kbd>, <kbd>⌘V</kbd>, <kbd>⌘Z</kbd>, <kbd>⌘A</kbd>) translates directly into native Windows editing keys. 
 * Physical **Right Command** remains mapped to the physical Windows key, giving you complete access to Windows OS shortcuts (like <kbd>Win + E</kbd> for File Explorer or <kbd>Win + R</kbd> for Run).
 
-### Q: How are new FAQs and guide updates determined?
-**A:** We actively monitor community questions and feedback left via **Giscus Discussions** at the bottom of each page, as well as tickets submitted through our **Community Intake Desk**. Whenever repeat questions or useful new edge cases arise, we verify the workaround and promote it directly into this FAQ guide!
+### Q: How do new FAQs and updates get added here?
+**A:** Whenever I hit a new snag on my own Mac or spot a repeat question in the **Giscus comments** at the bottom of a page, I test the fix and add it here.

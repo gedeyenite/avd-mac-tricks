@@ -8,8 +8,8 @@ export default defineConfig({
 	base: '/avd-mac-tricks',
 	integrations: [
 		starlight({
-			title: 'AVD (Windows App) on macOS',
-			description: 'The definitive guide to making Microsoft Windows App & Azure Virtual Desktop work seamlessly on macOS.',
+			title: 'AVD on macOS — Field Notes',
+			description: 'Personal notes, Karabiner-Elements rules, and Keyboard Maestro recipes for making Microsoft Windows App and Azure Virtual Desktop feel at home on a Mac.',
 			social: [
 				{ icon: 'github', label: 'GitHub', href: 'https://github.com/gedeyenite/avd-mac-tricks' }
 			],
@@ -27,49 +27,49 @@ export default defineConfig({
 				{
 					label: 'Start Here',
 					items: [
-						{ label: '🐣 The "Weak-Kneed" Guide: Zero to Remote Work', slug: 'getting-started/weak-kneed-guide' },
-						{ label: 'Introduction & Architecture', slug: 'getting-started/overview' },
-						{ label: 'Why Keyboard Maestro Fails for Modifiers', slug: 'getting-started/hid-problem' },
+						{ label: 'The "Weak-Kneed" Guide (Beginner)', slug: 'getting-started/weak-kneed-guide' },
+						{ label: 'How This Setup Works', slug: 'getting-started/overview' },
+						{ label: 'Why Keyboard Maestro Alone Isn\'t Enough', slug: 'getting-started/hid-problem' },
 					],
 				},
 				{
 					label: 'Hardware & Peripherals',
 					items: [
-						{ label: '🎧 AirPods Routing (SoundSource)', slug: 'hardware/airpods-soundsource' },
-						{ label: '🔑 YubiKey PKI & DISA Purebred', slug: 'hardware/yubikey-purebred' },
-						{ label: '🖥️ Multi-Monitor & Retina Setup', slug: 'hardware/multi-monitor-retina' },
+						{ label: 'AirPods Audio Routing (SoundSource)', slug: 'hardware/airpods-soundsource' },
+						{ label: 'YubiKey PKI & DISA Purebred', slug: 'hardware/yubikey-purebred' },
+						{ label: 'Multi-Monitor & Retina Display', slug: 'hardware/multi-monitor-retina' },
 					],
 				},
 				{
 					label: 'Karabiner DriverKit Fixes',
 					items: [
-						{ label: 'Quick Start: Complete Config', slug: 'karabiner/complete-config' },
+						{ label: 'Complete Karabiner Config', slug: 'karabiner/complete-config' },
 						{ label: 'Left vs. Right Command Split', slug: 'karabiner/command-to-control' },
 						{ label: 'Window Snapping & Display Hopping', slug: 'karabiner/window-snapping' },
-						{ label: 'Cmd + Tab Window Switcher', slug: 'karabiner/cmd-tab-switcher' },
+						{ label: 'Cmd + Tab App Switcher', slug: 'karabiner/cmd-tab-switcher' },
 						{ label: 'Shift + Cmd + V Clipboard History', slug: 'karabiner/clipboard-history' },
-						{ label: 'macOS Hotkey Pass-Throughs (Alfred & Todoist)', slug: 'karabiner/global-passthrough' },
-						{ label: '🥷 Super Double Ninja: AI Automated Setup', slug: 'karabiner/ai-automated-setup' },
+						{ label: 'macOS Hotkey Pass-Throughs', slug: 'karabiner/global-passthrough' },
+						{ label: 'AI-Assisted Config Tweaking', slug: 'karabiner/ai-automated-setup' },
 					],
 				},
 				{
 					label: 'Keyboard Maestro Automations',
 					items: [
-						{ label: 'Overview & Strengths', slug: 'keyboard-maestro/overview' },
-						{ label: 'Rock-Solid Remote Pasting (⌥⌘V)', slug: 'keyboard-maestro/paste-to-avd' },
-						{ label: '⚡ Native Swift Text Typer (No Stuck Keys)', slug: 'keyboard-maestro/native-swift-typer' },
-						{ label: 'Microsoft Teams Power Workflows', slug: 'keyboard-maestro/teams-workflows' },
+						{ label: 'Overview & Macro Groups', slug: 'keyboard-maestro/overview' },
+						{ label: 'Remote Pasting (⌥⌘V)', slug: 'keyboard-maestro/paste-to-avd' },
+						{ label: 'Native Swift Text Typer', slug: 'keyboard-maestro/native-swift-typer' },
+						{ label: 'Microsoft Teams Workflows', slug: 'keyboard-maestro/teams-workflows' },
 						{ label: 'Smart Split Macros (macOS vs AVD)', slug: 'keyboard-maestro/context-aware-macros' },
-						{ label: 'Productivity & Routine Utilities', slug: 'keyboard-maestro/utilities' },
+						{ label: 'Everyday Utilities', slug: 'keyboard-maestro/utilities' },
 					],
 				},
 				{
-					label: 'Reference & Community Desk',
+					label: 'Reference & Community',
 					items: [
-						{ label: '⌨️ Interactive Shortcuts Cheat Sheet', slug: 'reference/cheat-sheet' },
-						{ label: 'Downloadable JSON & Recipes', slug: 'reference/downloads' },
-						{ label: 'Community Tips & Contributors', slug: 'reference/community-tips' },
-						{ label: 'Request a Workflow & Suggest Updates', slug: 'reference/request-workflow' },
+						{ label: 'Interactive Shortcuts Cheat Sheet', slug: 'reference/cheat-sheet' },
+						{ label: 'Downloads & Recommended Apps', slug: 'reference/downloads' },
+						{ label: 'Community Tips', slug: 'reference/community-tips' },
+						{ label: 'Suggest a Workflow', slug: 'reference/request-workflow' },
 						{ label: 'Troubleshooting & FAQ', slug: 'reference/troubleshooting' },
 					],
 				},

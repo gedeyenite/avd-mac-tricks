@@ -1,11 +1,11 @@
 ---
 title: Keyboard Maestro Overview
-description: How Keyboard Maestro complements Karabiner-Elements to automate workflows across macOS and Azure Virtual Desktop.
+description: How I use Keyboard Maestro alongside Karabiner-Elements for remote pasting, text expansion, and Teams shortcuts.
 ---
 
-While **Karabiner-Elements** handles low-level hardware scancodes and modifier keys, **Keyboard Maestro (KM)** handles automation, clipboard intelligence, and contextual typing.
+While **Karabiner-Elements** handles low-level hardware scancodes and modifier keys, I rely on **Keyboard Maestro** for everything higher up: clipboard cleanup, text expansion, Teams shortcuts, and context-aware triggers.
 
-Together, they form a complete pair:
+Here is how I divide the work between the two:
 
 <div class="diagram-container">
   <div class="diagram-header">
@@ -51,17 +51,11 @@ Together, they form a complete pair:
   </div>
 </div>
 
-:::caution[Workaround Disclaimer & Backup Notice]
-**Your Mileage May Vary (YMMV):** There are many intricate variables across remote desktop network latency, corporate group policies, and macOS versions. **We cannot guarantee these macros will work identically in every environment.**
-
-**Always back up your macros first:** In Keyboard Maestro, go to **File > Export > Export All Macros as Archive…** before importing any new `.kmmacros` bundles so you can always restore your previous working setup.
-:::
-
 ---
 
-## Recommended Macro Group Structure
+## How I Organize My Macro Groups
 
-In the Keyboard Maestro editor, organizing your macros into dedicated groups makes managing active applications simple:
+Keeping macros grouped by where they should fire saves a lot of accidental triggers:
 
 1. **`Windows/AVD: UNIVERSAL`**  
    * **Active:** *Only when Microsoft Windows App is running and frontmost.*

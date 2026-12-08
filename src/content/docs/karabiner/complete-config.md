@@ -3,19 +3,15 @@ title: Complete Karabiner Configuration
 description: The complete, ready-to-deploy windows_app_mods.json file for Karabiner-Elements.
 ---
 
-This page contains the **complete, battle-tested `windows_app_mods.json`** file. 
+This is the full `windows_app_mods.json` file I run every day in Karabiner-Elements.
 
-It remaps modifiers, enables window snapping, fixes the app switcher, syncs clipboard history, and allows macOS global hotkeys like **Alfred** and **Todoist** to pass through seamlessly.
+It splits Left and Right Command, enables window snapping, fixes <kbd>⌘ + Tab</kbd>, maps clipboard history, and lets macOS global hotkeys like **Alfred**, **Todoist**, **CleanShot X**, and Apple Music controls pass straight through.
 
-:::tip[🥷 Skip the Manual Copy-Paste: Automated AI Setup Available]
-Tired of manually managing JSON files and reloading rules? Check out the **[Super Double Ninja Power User Extreme Setup](/avd-mac-tricks/karabiner/ai-automated-setup/)** to see how we used the Antigravity app with Google Gemini Pro to inspect, write, and reload Karabiner modifications hands-free. *(Note: Requires an AI subscription or API tier).*
+:::tip[Prefer Not to Edit JSON Manually?]
+If you want to customize rules without hand-editing JSON, see [AI-Assisted Config Tweaking](/avd-mac-tricks/karabiner/ai-automated-setup/) for how I use Antigravity and Gemini to update and reload these rules directly.
 :::
 
-:::caution[Workaround Disclaimer & Backup Notice]
-**Your Mileage May Vary (YMMV):** There are many intricate variables across macOS versions, external keyboards, and virtualization policies. **We cannot guarantee these rules will work identically in every configuration.**
-
-**Always back up your working configuration first:** Make a copy of your existing `~/.config/karabiner/` directory before overwriting rules.
-:::
+*(Quick reminder: back up your existing `~/.config/karabiner/` folder before overwriting anything.)*
 
 ---
 
@@ -2192,53 +2188,32 @@ Save the JSON below to:
 }
 ```
 
-<div class="graduation-guide-container">
+<aside class="graduation-guide-container" aria-label="Related guides">
   <div class="graduation-header">
-    <div class="graduation-eyebrow">
-      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
-        <polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"></polygon>
-      </svg>
-      <span>Next Step in Your Setup</span>
-    </div>
-    <h3 class="graduation-title">🚀 Karabiner Installed! Where Should You Go Next?</h3>
-    <p class="graduation-subtitle">Now that your DriverKit kernel mappings are live, test them out or supercharge your daily routine:</p>
+    <div class="graduation-eyebrow">Keep Reading</div>
+    <h3 class="graduation-title">Karabiner is live — what to set up next</h3>
   </div>
 
   <div class="graduation-grid">
     <div class="graduation-card">
-      <span class="graduation-card-badge">INTERACTIVE HUD</span>
-      <h4 class="graduation-card-title">
-        <span class="card-icon">⌨️</span>
-        <span>Shortcuts Cheat Sheet</span>
-      </h4>
-      <p class="graduation-card-desc">Review and test all 30+ shortcut translations in our live simulator or install the Cmd + ? floating HUD.</p>
-      <a href="/avd-mac-tricks/reference/cheat-sheet/" class="graduation-card-btn">
-        <span>Launch Cheat Sheet →</span>
-      </a>
+      <span class="graduation-card-badge">Reference</span>
+      <h4 class="graduation-card-title">Shortcuts Cheat Sheet</h4>
+      <p class="graduation-card-desc">Preview all 30+ shortcut translations in your browser or install the ⌘+? floating overlay.</p>
+      <a href="/avd-mac-tricks/reference/cheat-sheet/" class="graduation-card-btn">Open Cheat Sheet →</a>
     </div>
 
     <div class="graduation-card">
-      <span class="graduation-card-badge badge-purple">MACRO POWER SUITE</span>
-      <h4 class="graduation-card-title">
-        <span class="card-icon">🧩</span>
-        <span>Keyboard Maestro Overview</span>
-      </h4>
-      <p class="graduation-card-desc">Add bulletproof remote clipboard pasting (⌥⌘V), Teams status automation, and context-aware dual-OS macros.</p>
-      <a href="/avd-mac-tricks/keyboard-maestro/overview/" class="graduation-card-btn">
-        <span>Explore Automations →</span>
-      </a>
+      <span class="graduation-card-badge">Automation</span>
+      <h4 class="graduation-card-title">Keyboard Maestro Recipes</h4>
+      <p class="graduation-card-desc">Add clean remote pasting (⌥⌘V), native Swift typing helpers, and split Mac/AVD macros.</p>
+      <a href="/avd-mac-tricks/keyboard-maestro/overview/" class="graduation-card-btn">Explore Automations →</a>
     </div>
 
     <div class="graduation-card">
-      <span class="graduation-card-badge badge-success">PERIPHERAL TUNING</span>
-      <h4 class="graduation-card-title">
-        <span class="card-icon">🔑</span>
-        <span>YubiKey & Hardware Setup</span>
-      </h4>
-      <p class="graduation-card-desc">Ditch the fragile physical CAC card for a YubiKey 5 Series and configure multi-monitor Retina displays.</p>
-      <a href="/avd-mac-tricks/hardware/yubikey-purebred/" class="graduation-card-btn btn-success">
-        <span>View Hardware Guides →</span>
-      </a>
+      <span class="graduation-card-badge">Hardware</span>
+      <h4 class="graduation-card-title">YubiKey &amp; Display Setup</h4>
+      <p class="graduation-card-desc">Enroll a YubiKey via DISA Purebred and dial in multi-monitor Retina scaling.</p>
+      <a href="/avd-mac-tricks/hardware/yubikey-purebred/" class="graduation-card-btn">View Hardware Guides →</a>
     </div>
   </div>
-</div>
+</aside>

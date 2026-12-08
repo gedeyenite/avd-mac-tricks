@@ -4,414 +4,215 @@
 
 <div class="infographic-container">
   <div class="infographic-header">
-    <div class="badge-pill">ZERO-TO-HERO ROADMAP</div>
+    <div class="roadmap-kicker">5-Step Setup Overview</div>
     <h3 class="infographic-title">The "Weak-Kneed" Setup Pathway</h3>
-    <p class="infographic-subtitle">5 sequential checkpoints to take your Mac from a blank desk to an active government workstation.</p>
+    <p class="infographic-subtitle">Five steps to take a personal Mac from a clean desk to a working government AVD session.</p>
   </div>
 
   <div class="roadmap-grid">
     <!-- STEP 1 -->
-    <div class="step-card step-1">
-      <div class="card-glow"></div>
+    <div class="step-card">
       <div class="step-top">
         <span class="step-number">01</span>
-        <span class="step-tag hardware-tag">HARDWARE</span>
-      </div>
-      <div class="icon-bubble hardware-bubble">
-        <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-          <rect x="2" y="7" width="20" height="14" rx="2" ry="2"></rect>
-          <path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"></path>
-        </svg>
+        <span class="step-tag">Hardware</span>
       </div>
       <h4 class="card-title">Physical Gear</h4>
       <ul class="step-list">
-        <li><strong>Plug-and-play CCID:</strong> Identiv 2700R or SCR3310v2</li>
-        <li><strong>Native macOS:</strong> Zero third-party drivers needed</li>
-        <li><strong>Direct dongle:</strong> Official Apple/Anker USB-C</li>
+        <li><strong>CCID reader:</strong> Identiv 2700R or SCR3310v2</li>
+        <li><strong>Native macOS:</strong> No third-party drivers needed</li>
+        <li><strong>Adapter:</strong> Single-port Apple or Anker USB-C</li>
       </ul>
-      <div class="gotcha-pill warning">
-        <span>⚠️ Avoid cheap unpowered USB hubs</span>
-      </div>
-    </div>
-
-    <!-- CONNECTOR 1 -> 2 -->
-    <div class="connector-arrow">
-      <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
-        <line x1="5" y1="12" x2="19" y2="12"></line>
-        <polyline points="12 5 19 12 12 19"></polyline>
-      </svg>
+      <div class="gotcha-note">Watch out: Skip cheap unpowered USB hubs.</div>
     </div>
 
     <!-- STEP 2 -->
-    <div class="step-card step-2">
-      <div class="card-glow"></div>
+    <div class="step-card">
       <div class="step-top">
         <span class="step-number">02</span>
-        <span class="step-tag app-tag">APP STORE</span>
+        <span class="step-tag">App Store</span>
       </div>
-      <div class="icon-bubble app-bubble">
-        <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-          <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
-          <polyline points="7 10 12 15 17 10"></polyline>
-          <line x1="12" y1="15" x2="12" y2="3"></line>
-        </svg>
-      </div>
-      <h4 class="card-title">Software Triage</h4>
+      <h4 class="card-title">Windows App</h4>
       <ul class="step-list">
-        <li><strong>Official App:</strong> Install "Windows App" from Mac App Store</li>
+        <li><strong>Install:</strong> "Windows App" from the Mac App Store</li>
         <li><strong>Bundle ID:</strong> <code>com.microsoft.rdc.macos</code></li>
-        <li><strong>Phone 2FA:</strong> Have Microsoft Authenticator ready</li>
+        <li><strong>2FA:</strong> Have Microsoft Authenticator ready</li>
       </ul>
-      <div class="gotcha-pill danger">
-        <span>🛑 Skip the web browser client</span>
-      </div>
-    </div>
-
-    <!-- CONNECTOR 2 -> 3 -->
-    <div class="connector-arrow">
-      <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
-        <line x1="5" y1="12" x2="19" y2="12"></line>
-        <polyline points="12 5 19 12 12 19"></polyline>
-      </svg>
+      <div class="gotcha-note">Watch out: Skip the web browser client for daily work.</div>
     </div>
 
     <!-- STEP 3 -->
-    <div class="step-card step-3">
-      <div class="card-glow"></div>
+    <div class="step-card">
       <div class="step-top">
         <span class="step-number">03</span>
-        <span class="step-tag auth-tag">AUTHENTICATION</span>
-      </div>
-      <div class="icon-bubble auth-bubble">
-        <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-          <rect x="3" y="11" width="18" height="11" rx="2" ry="2"></rect>
-          <path d="M7 11V7a5 5 0 0 1 10 0v4"></path>
-        </svg>
+        <span class="step-tag">Sign-In</span>
       </div>
       <h4 class="card-title">Workspace Feed</h4>
       <ul class="step-list">
         <li><strong>Add Workspace:</strong> Enter <code>your.name@army.mil</code></li>
-        <li><strong>Auto-Discovery:</strong> Resolves DoD Entra ID feed</li>
-        <li><strong>Certificate:</strong> Select Authentication (PIV) cert</li>
+        <li><strong>Discovery:</strong> Loads your DoD Entra ID feed</li>
+        <li><strong>Cert:</strong> Choose your Authentication (PIV) cert</li>
       </ul>
-      <div class="gotcha-pill info">
-        <span>🔑 Use CAC PIN, not Mac password</span>
-      </div>
+      <div class="gotcha-note">Tip: Enter your CAC PIN, not your Mac password.</div>
     </div>
-  </div>
 
-  <!-- ROW 2: STEP 4 and STEP 5 WITH REVERSE FLOW -->
-  <div class="roadmap-grid row-two">
     <!-- STEP 4 -->
-    <div class="step-card step-4">
-      <div class="card-glow"></div>
+    <div class="step-card">
       <div class="step-top">
         <span class="step-number">04</span>
-        <span class="step-tag display-tag">FIRST LOGON</span>
-      </div>
-      <div class="icon-bubble display-bubble">
-        <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-          <rect x="2" y="3" width="20" height="14" rx="2" ry="2"></rect>
-          <line x1="8" y1="21" x2="16" y2="21"></line>
-          <line x1="12" y1="17" x2="12" y2="21"></line>
-        </svg>
+        <span class="step-tag">Display & Audio</span>
       </div>
       <h4 class="card-title">Day-One Tuning</h4>
       <ul class="step-list">
-        <li><strong>Retina Sharpness:</strong> Check "Optimize for Retina displays"</li>
-        <li><strong>Multi-Monitor:</strong> Enable "Use all monitors"</li>
-        <li><strong>AirPods Prep:</strong> Pair Bluetooth <em>before</em> launch</li>
+        <li><strong>Retina:</strong> Check "Optimize for Retina displays"</li>
+        <li><strong>Monitors:</strong> Enable "Use all monitors"</li>
+        <li><strong>AirPods:</strong> Connect Bluetooth before launch</li>
       </ul>
-      <div class="gotcha-pill tip">
-        <span>🖥️ Custom settings fix blurry fonts</span>
-      </div>
-    </div>
-
-    <!-- CONNECTOR 4 -> 5 -->
-    <div class="connector-arrow">
-      <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
-        <line x1="5" y1="12" x2="19" y2="12"></line>
-        <polyline points="12 5 19 12 12 19"></polyline>
-      </svg>
+      <div class="gotcha-note">Tip: Custom display settings fix blurry fonts.</div>
     </div>
 
     <!-- STEP 5 -->
-    <div class="step-card step-5 highlight-step">
-      <div class="card-glow"></div>
+    <div class="step-card highlight-step">
       <div class="step-top">
         <span class="step-number">05</span>
-        <span class="step-tag mac-tag">SUPERCHARGE</span>
-      </div>
-      <div class="icon-bubble mac-bubble">
-        <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-          <path d="M4.5 16.5c-1.5 1.26-2 5-2 5s3.74-.5 5-2c.71-.84.7-2.13-.09-2.91a2.18 2.18 0 0 0-2.91-.09z"></path>
-          <path d="m12 15-3-3a22 22 0 0 1 2-3.95A12.88 12.88 0 0 1 22 2c0 2.72-.78 7.5-6 11a22.35 22.35 0 0 1-4 2z"></path>
-          <path d="M9 12H4s.55-3.03 2-4.5c1.45-1.47 4.5-2 4.5-2"></path>
-          <path d="M12 15v5s3.03-.55 4.5-2c1.47-1.45 2-4.5 2-4.5"></path>
-        </svg>
+        <span class="step-tag">Optional Upgrades</span>
       </div>
       <h4 class="card-title">Mac Muscle Memory</h4>
       <ul class="step-list">
-        <li><strong>Karabiner:</strong> Map Left ⌘ → Control (⌘C, ⌘V work!)</li>
-        <li><strong>SoundSource:</strong> Seamless AirPods routing anytime</li>
-        <li><strong>Purebred YubiKey:</strong> Ditch the physical card</li>
+        <li><strong>Karabiner:</strong> Left ⌘ → Control so ⌘C / ⌘V work</li>
+        <li><strong>SoundSource:</strong> Route AirPods mid-session</li>
+        <li><strong>YubiKey:</strong> Leave the CAC reader at home</li>
       </ul>
-      <div class="gotcha-pill success">
-        <span>🚀 Feels 100% like a native Mac!</span>
-      </div>
+      <div class="gotcha-note">Result: Remote Windows starts feeling like macOS.</div>
     </div>
   </div>
 </div>
 
 <style>
   .infographic-container {
-    margin: 2rem 0 2.5rem;
-    padding: 2rem 1.5rem;
-    background: linear-gradient(145deg, rgba(15, 23, 42, 0.85) 0%, rgba(10, 16, 30, 0.95) 100%);
-    border: 1px solid rgba(56, 189, 248, 0.2);
-    border-radius: 16px;
-    box-shadow: 0 12px 36px rgba(0, 0, 0, 0.35), inset 0 1px 0 rgba(255, 255, 255, 0.08);
-    position: relative;
-    overflow: hidden;
-  }
-
-  [data-theme='light'] .infographic-container {
-    background: linear-gradient(145deg, #f8fafc 0%, #f1f5f9 100%);
-    border-color: rgba(2, 132, 199, 0.25);
-    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.06), inset 0 1px 0 rgba(255, 255, 255, 0.8);
+    margin: 1.75rem 0 2.25rem;
+    padding: 1.5rem;
+    background: var(--mac-surface-subtle);
+    border: 1px solid var(--mac-border);
+    border-radius: 8px;
   }
 
   .infographic-header {
-    text-align: center;
-    margin-bottom: 2rem;
+    margin-bottom: 1.25rem;
+    padding-bottom: 0.85rem;
+    border-bottom: 1px solid var(--mac-border);
   }
 
-  .badge-pill {
-    display: inline-block;
-    font-size: 0.72rem;
-    font-weight: 800;
-    letter-spacing: 0.08em;
-    padding: 0.3em 0.8em;
-    border-radius: 999px;
-    background: linear-gradient(90deg, #0284c7, #38bdf8);
-    color: #ffffff;
-    margin-bottom: 0.75rem;
-    box-shadow: 0 2px 8px rgba(2, 132, 199, 0.4);
+  .roadmap-kicker {
+    font-family: var(--sl-font-mono);
+    font-size: 0.7rem;
+    font-weight: 600;
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+    color: var(--sl-color-accent);
+    margin-bottom: 0.25rem;
   }
 
   .infographic-title {
-    margin: 0 0 0.5rem 0;
-    font-size: 1.5rem;
-    font-weight: 800;
-    letter-spacing: -0.02em;
-    color: var(--sl-color-white);
-  }
-
-  [data-theme='light'] .infographic-title {
-    color: #0f172a;
+    margin: 0 0 0.25rem 0 !important;
+    font-size: 1.2rem;
+    font-weight: 700;
+    color: var(--sl-color-text);
   }
 
   .infographic-subtitle {
-    margin: 0 auto;
-    max-width: 580px;
-    font-size: 0.92rem;
-    color: var(--sl-color-gray-3);
+    margin: 0;
+    font-size: 0.88rem;
+    color: var(--mac-muted);
     line-height: 1.45;
   }
 
   .roadmap-grid {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: 0.75rem;
-    position: relative;
-  }
-
-  .roadmap-grid.row-two {
-    margin-top: 1.5rem;
-    justify-content: center;
-    gap: 1.5rem;
-  }
-
-  .roadmap-grid.row-two .step-card {
-    flex: 0 1 360px;
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+    gap: 0.85rem;
   }
 
   .step-card {
-    flex: 1 1 0;
-    min-width: 0;
-    background: rgba(30, 41, 59, 0.7);
-    border: 1px solid rgba(255, 255, 255, 0.08);
-    border-radius: 12px;
-    padding: 1.25rem 1rem 1rem;
-    position: relative;
+    background: var(--mac-surface);
+    border: 1px solid var(--mac-border);
+    border-radius: 6px;
+    padding: 1rem 1.05rem;
     display: flex;
     flex-direction: column;
-    transition: transform 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
-  }
-
-  [data-theme='light'] .step-card {
-    background: #ffffff;
-    border: 1px solid rgba(203, 213, 225, 0.8);
-    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.04);
-  }
-
-  .step-card:hover {
-    transform: translateY(-3px);
-    border-color: rgba(56, 189, 248, 0.4);
-    box-shadow: 0 8px 24px rgba(2, 132, 199, 0.18);
   }
 
   .highlight-step {
-    border-color: rgba(56, 189, 248, 0.45);
-    background: linear-gradient(160deg, rgba(30, 58, 95, 0.7) 0%, rgba(15, 23, 42, 0.85) 100%);
-  }
-
-  [data-theme='light'] .highlight-step {
-    background: linear-gradient(160deg, #f0f9ff 0%, #ffffff 100%);
-    border-color: #38bdf8;
+    border-left: 3px solid var(--sl-color-accent);
   }
 
   .step-top {
     display: flex;
     justify-content: space-between;
     align-items: center;
-    margin-bottom: 0.75rem;
+    margin-bottom: 0.55rem;
   }
 
   .step-number {
-    font-size: 1.35rem;
-    font-weight: 900;
-    font-family: var(--sl-font-mono, monospace);
-    color: rgba(255, 255, 255, 0.3);
+    font-size: 1.05rem;
+    font-weight: 700;
+    font-family: var(--sl-font-mono);
+    color: var(--sl-color-accent);
     line-height: 1;
   }
 
-  [data-theme='light'] .step-number {
-    color: rgba(15, 23, 42, 0.25);
-  }
-
   .step-tag {
+    font-family: var(--sl-font-mono);
     font-size: 0.65rem;
-    font-weight: 700;
-    letter-spacing: 0.05em;
-    padding: 0.2em 0.55em;
+    font-weight: 600;
+    letter-spacing: 0.04em;
+    padding: 0.18em 0.5em;
     border-radius: 4px;
     text-transform: uppercase;
+    background: var(--mac-surface-subtle);
+    color: var(--mac-muted);
+    border: 1px solid var(--mac-border);
   }
-
-  .hardware-tag { background: rgba(59, 130, 246, 0.15); color: #60a5fa; border: 1px solid rgba(59, 130, 246, 0.3); }
-  .app-tag      { background: rgba(168, 85, 247, 0.15); color: #c084fc; border: 1px solid rgba(168, 85, 247, 0.3); }
-  .auth-tag     { background: rgba(234, 179, 8, 0.15);  color: #facc15; border: 1px solid rgba(234, 179, 8, 0.3); }
-  .display-tag  { background: rgba(14, 165, 233, 0.15); color: #38bdf8; border: 1px solid rgba(14, 165, 233, 0.3); }
-  .mac-tag      { background: rgba(34, 197, 94, 0.15);  color: #4ade80; border: 1px solid rgba(34, 197, 94, 0.3); }
-
-  .icon-bubble {
-    width: 44px;
-    height: 44px;
-    border-radius: 10px;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    margin-bottom: 0.75rem;
-  }
-
-  .hardware-bubble { background: rgba(59, 130, 246, 0.15); color: #60a5fa; }
-  .app-bubble      { background: rgba(168, 85, 247, 0.15); color: #c084fc; }
-  .auth-bubble     { background: rgba(234, 179, 8, 0.15);  color: #facc15; }
-  .display-bubble  { background: rgba(14, 165, 233, 0.15); color: #38bdf8; }
-  .mac-bubble      { background: rgba(34, 197, 94, 0.15);  color: #4ade80; }
 
   .card-title {
-    margin: 0 0 0.5rem 0;
-    font-size: 1.05rem;
+    margin: 0 0 0.5rem 0 !important;
+    font-size: 0.96rem;
     font-weight: 700;
-    color: var(--sl-color-white);
-  }
-
-  [data-theme='light'] .card-title {
-    color: #0f172a;
+    color: var(--sl-color-text);
   }
 
   .step-list {
-    margin: 0 0 1rem 0;
+    margin: 0 0 0.85rem 0;
     padding: 0;
     list-style: none;
-    font-size: 0.8rem;
-    line-height: 1.45;
+    font-size: 0.82rem;
+    line-height: 1.48;
     color: var(--sl-color-gray-2);
     flex-grow: 1;
   }
 
-  [data-theme='light'] .step-list {
-    color: #475569;
-  }
-
   .step-list li {
-    margin-bottom: 0.4rem;
+    margin-bottom: 0.35rem;
     position: relative;
-    padding-left: 1rem;
+    padding-left: 0.9rem;
   }
 
   .step-list li::before {
-    content: "•";
+    content: "–";
     position: absolute;
     left: 0;
-    color: #38bdf8;
-    font-weight: bold;
+    color: var(--mac-muted);
   }
 
   .step-list code {
-    font-size: 0.72rem;
-    padding: 0.1em 0.3em;
+    font-size: 0.74rem;
   }
 
-  .gotcha-pill {
-    padding: 0.4rem 0.6rem;
-    border-radius: 6px;
-    font-size: 0.72rem;
-    font-weight: 600;
-    line-height: 1.3;
-    display: flex;
-    align-items: center;
-    gap: 0.35rem;
+  .gotcha-note {
+    padding-top: 0.55rem;
+    border-top: 1px solid var(--mac-border);
+    font-size: 0.76rem;
+    color: var(--mac-muted);
+    line-height: 1.38;
     margin-top: auto;
-  }
-
-  .gotcha-pill.warning { background: rgba(245, 158, 11, 0.12); color: #fbbf24; border: 1px solid rgba(245, 158, 11, 0.25); }
-  .gotcha-pill.danger  { background: rgba(239, 68, 68, 0.12);  color: #f87171; border: 1px solid rgba(239, 68, 68, 0.25); }
-  .gotcha-pill.info    { background: rgba(56, 189, 248, 0.12); color: #38bdf8; border: 1px solid rgba(56, 189, 248, 0.25); }
-  .gotcha-pill.tip     { background: rgba(14, 165, 233, 0.12); color: #38bdf8; border: 1px solid rgba(14, 165, 233, 0.25); }
-  .gotcha-pill.success { background: rgba(34, 197, 94, 0.12);  color: #4ade80; border: 1px solid rgba(34, 197, 94, 0.25); }
-
-  [data-theme='light'] .gotcha-pill.warning { background: #fffbeb; color: #b45309; border-color: #fde68a; }
-  [data-theme='light'] .gotcha-pill.danger  { background: #fef2f2; color: #b91c1c; border-color: #fecaca; }
-  [data-theme='light'] .gotcha-pill.info    { background: #f0f9ff; color: #0369a1; border-color: #bae6fd; }
-  [data-theme='light'] .gotcha-pill.tip     { background: #f0fdf4; color: #15803d; border-color: #bbf7d0; }
-  [data-theme='light'] .gotcha-pill.success { background: #f0fdf4; color: #15803d; border-color: #bbf7d0; }
-
-  .connector-arrow {
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    color: rgba(56, 189, 248, 0.45);
-    flex-shrink: 0;
-  }
-
-  @media (max-width: 860px) {
-    .roadmap-grid, .roadmap-grid.row-two {
-      flex-direction: column;
-      gap: 1rem;
-    }
-
-    .roadmap-grid.row-two .step-card {
-      flex: 1 1 auto;
-      width: 100%;
-    }
-
-    .connector-arrow {
-      transform: rotate(90deg);
-      margin: -0.25rem 0;
-    }
   }
 </style>

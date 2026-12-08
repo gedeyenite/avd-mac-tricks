@@ -1,19 +1,15 @@
 ---
-title: Downloadable JSON & Recipes
-description: Grab the raw configuration files, JSON modifications, and macro recipes.
+title: Downloads & Recommended Apps
+description: Grab the raw Karabiner JSON, Keyboard Maestro bundles, Swift typing helpers, and the Mac apps I use daily with AVD.
 lastMajorUpdate: "2026-12-08"
 updateBadge: "UPDATED"
 updateSummary: "Added Native Swift CoreGraphics Typing Helpers (type_avd_text & type_alt_code) with one-line local compile installer"
 ---
 
-Everything in this guide is available as raw, open configuration files.
+Everything I use in these notes is open and downloadable here.
 
-:::caution[Workaround Disclaimer & Backup Recommendation]
-**Your Mileage May Vary (YMMV):** There are many intricate variables across macOS releases, hardware models, external keyboard layouts, and corporate virtualization policies. **We cannot guarantee these workarounds will work out of the box in every individual environment.**
-
-**Please make sure you back up your previous working states first** before importing or replacing configurations:
-* **Karabiner-Elements:** Back up or duplicate your `~/.config/karabiner/` directory before overwriting rules.
-* **Keyboard Maestro:** Select **File > Export > Export All Macros as Archive…** in Keyboard Maestro before importing `.kmmacros` suites.
+:::note[Quick Backup Reminder (YMMV)]
+Every Mac setup is slightly different depending on macOS version, external keyboards, and org policies. Before importing anything below, back up your existing `~/.config/karabiner/` folder and run **File → Export → Export All Macros as Archive…** in Keyboard Maestro so you can always revert cleanly.
 :::
 
 ---
@@ -102,7 +98,7 @@ curl -fsSL https://raw.githubusercontent.com/gedeyenite/avd-mac-tricks/master/pu
 
 ## 5. Recommended macOS Power User Apps
 
-These are the primary apps referenced throughout our workarounds and guides, including their pricing models, tiers, and licensing (all prices listed in **US$**):
+These are the Mac apps I actually use day-to-day alongside Windows App, with their current pricing tiers in **US$**:
 
 | Application | Cost & Model (US$) | License / Tier Breakdown | Role in Workaround Suite |
 | :--- | :--- | :--- | :--- |

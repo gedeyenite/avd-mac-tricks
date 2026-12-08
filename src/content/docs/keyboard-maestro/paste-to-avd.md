@@ -1,22 +1,18 @@
 ---
-title: Rock-Solid Remote Pasting (⌥⌘V)
-description: Fix erratic clipboard pasting over RDP latency, strip formatting and hidden newlines, and paste reliably every time.
+title: Remote Pasting (⌥⌘V)
+description: Fix erratic clipboard pasting over RDP latency, strip formatting and stray newlines, and paste reliably from macOS into Windows App.
 lastMajorUpdate: "2026-12-08"
 updateBadge: "UPDATED"
 updateSummary: "Added recommended Native Swift CoreGraphics typer (type_avd_text) to eliminate post-sleep System Events hangs and dropped Shift keys"
 ---
 
-One of the most persistent annoyances of Azure Virtual Desktop is pasting text from your Mac into a remote application.
+One of my biggest daily annoyances in Azure Virtual Desktop is pasting text from my Mac into a remote app.
 
-### Why Standard Remote Pasting Fails
-* **Network Latency & Buffer Drops:** When you press <kbd>⌘V</kbd> inside a remote terminal, PowerShell prompt, or web app, the remote session might receive the keystroke before the RDP clipboard synchronization channel has finished transferring the data. The result is pasting stale clipboard content or nothing at all.
-* **Rich Text & Stray Newlines:** Copying formatted text or code snippets from macOS often carries hidden RTF formatting or Unix line breaks (`\n`) that execute prematurely in Windows Command Prompts.
+### Why Regular ⌘V Fails Over RDP
+* **Clipboard sync lag:** When you press <kbd>⌘V</kbd> inside a remote terminal, PowerShell prompt, or web app, the keystroke can arrive before the RDP clipboard channel finishes syncing—so you paste whatever was on your clipboard five minutes ago (or nothing at all).
+* **Rich text and stray newlines:** Copying from a Mac browser often drags along hidden fonts, background colors, or Unix line breaks (`\n`) that accidentally hit Enter in a remote chat or command prompt.
 
-Here is the exact **Keyboard Maestro "Paste from macOS to AVD" macro** that solves this completely.
-
-:::caution[Workaround Disclaimer & Backup Notice]
-**Your Mileage May Vary (YMMV):** Keyboard Maestro macros rely on macOS Accessibility permissions and timing thresholds that may require slight calibration depending on your network latency and environment. **Always back up your macros first** via **File > Export > Export All Macros as Archive…** in Keyboard Maestro before importing.
-:::
+To get around that, I use a dedicated **Keyboard Maestro "Paste from macOS to AVD"** macro triggered with <kbd>⌥⌘V</kbd>.
 
 ---
 
@@ -85,13 +81,13 @@ Here is the exact **Keyboard Maestro "Paste from macOS to AVD" macro** that solv
 
 ## Option A (Recommended): Native Swift CoreGraphics Typer (`type_avd_text`)
 
-:::tip[Upgrade: Zero Post-Sleep Hangs & Zero Stuck Option Keys]
-If you wake your Mac from overnight sleep and use the legacy AppleScript below, macOS `System Events` can occasionally stall between `key down option` and `key up option`—latching `Option` down system-wide until cleared.
+:::tip[Why I Switched Off System Events AppleScript]
+After waking my Mac from overnight sleep, the older `System Events` AppleScript below occasionally stalled between `key down option` and `key up option`—leaving `Option` stuck down across all of macOS until cleared.
 
-Our new **[Native Swift Text Typer (`type_avd_text`)](/avd-mac-tricks/keyboard-maestro/native-swift-typer/)** bypasses `System Events` completely, uses explicit device-dependent Left Shift (`0x00020002`) for uppercase letters and Left Alt (`0x00080020`) + Numpad Alt-codes for shifted symbols, and guarantees modifier release in a Swift `defer` block.
+The **[Native Swift Text Typer (`type_avd_text`)](/avd-mac-tricks/keyboard-maestro/native-swift-typer/)** skips `System Events` completely, uses explicit Left Shift (`0x00020002`) for uppercase letters and Left Alt (`0x00080020`) + Numpad Alt-codes for shifted symbols, and always releases modifiers in a Swift `defer` block.
 :::
 
-Once installed via our [one-line Swift installer](/avd-mac-tricks/keyboard-maestro/native-swift-typer/#one-line-compile--install), replace Step 4 (`Execute AppleScript`) with a single **Execute a Shell Script** action:
+Once installed with the [one-line Swift installer](/avd-mac-tricks/keyboard-maestro/native-swift-typer/#one-line-compile--install), swap Step 4 (`Execute AppleScript`) for a single **Execute a Shell Script** action:
 
 ```bash title="Keyboard Maestro → Execute a Shell Script (Recommended)"
 pbpaste | "$HOME/.config/karabiner/bin/type_avd_text"

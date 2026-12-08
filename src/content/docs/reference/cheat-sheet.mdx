@@ -6,15 +6,15 @@ description: "A live heads-up display (HUD) simulator and complete quick-referen
 import CheatsheetPreview from '../../../components/CheatsheetPreview.astro';
 import GraduationGuide from '../../../components/GraduationGuide.astro';
 
-When you spend your day switching between macOS and a remote Windows Azure Virtual Desktop session, remembering whether to press <kbd>⌘</kbd>, <kbd>Ctrl</kbd>, or <kbd>⌥</kbd> can feel like mental gymnastics.
+When you spend your day bouncing between macOS and a remote Windows session, remembering whether to press <kbd>⌘</kbd>, <kbd>Ctrl</kbd>, or <kbd>⌥</kbd> gets old fast.
 
-To solve this, we created a **lightweight Heads-Up Display (HUD)** that floats directly over your full-screen Windows App session whenever you press <kbd>⌘ + ?</kbd> (or summon it via Alfred).
+To make it easier on myself, I built a **lightweight Heads-Up Display (HUD)** that floats over my full-screen Windows App session whenever I press <kbd>⌘ + ?</kbd> (or trigger it from Alfred).
 
 ---
 
-## ⚡ Live Interactive HUD Simulator
+## Live Interactive Preview
 
-Test drive the floating cheat sheet directly in your browser below. You can search shortcuts in real-time, click **"Simulate Popup"** to test the floating desktop modal, or click **"Open Full Tab"** to pop it into a dedicated browser window:
+Try the cheat sheet right here in your browser. You can search shortcuts, click **"Simulate Popup"** to preview the floating window, or open it in its own tab:
 
 <CheatsheetPreview height="740px" />
 
@@ -24,7 +24,7 @@ In actual day-to-day use on macOS, pressing <kbd>⌘ + ?</kbd> triggers a native
 
 ---
 
-## 📋 Essential Shortcuts at a Glance
+## Essential Shortcuts at a Glance
 
 If you just need a quick static reference while working, keep these primary muscle-memory remappings handy:
 
@@ -63,7 +63,7 @@ If you just need a quick static reference while working, keep these primary musc
 
 ---
 
-## 🛠️ How to Install the Desktop HUD
+## How to Install the Desktop HUD
 
 You can install the floating cheat sheet on your Mac in under 2 minutes:
 
@@ -73,36 +73,29 @@ You can install the floating cheat sheet on your Mac in under 2 minutes:
 4. **Customizable HTML:** You can customize the table by opening `~/.config/karabiner/windows_app_cheatsheet.html` in any text editor to add your team's internal shortcuts or web bookmarks!
 
 <GraduationGuide
-  eyebrow="Continue Your Setup"
-  title="Where Would You Like to Go Next?"
-  subtitle="Pick the next upgrade to streamline your macOS Azure Virtual Desktop workflow:"
+  eyebrow="Keep Reading"
+  title="Where to go next"
   steps={[
     {
-      badge: "DRIVERKIT CORE",
-      badgeType: "primary",
+      badge: "Karabiner",
       title: "Complete Karabiner Config",
-      description: "Install all 30+ DriverKit keyboard rules with one-click JSON or the automated installer.",
+      description: "Install all 30+ DriverKit keyboard rules in one file.",
       href: "/avd-mac-tricks/karabiner/complete-config/",
-      ctaText: "View Karabiner Rules →",
-      icon: "⚡"
+      ctaText: "View Karabiner Rules →"
     },
     {
-      badge: "AUTOMATION SUITE",
-      badgeType: "purple",
+      badge: "Automation",
       title: "Keyboard Maestro Recipes",
-      description: "Supercharge remote paste (⌥⌘V), Teams mute triggers, and context-aware clipboard macros.",
+      description: "Remote pasting (⌥⌘V), native Swift typing helpers, and split Mac/AVD snippets.",
       href: "/avd-mac-tricks/keyboard-maestro/overview/",
-      ctaText: "Explore Macros →",
-      icon: "🧩"
+      ctaText: "Explore Macros →"
     },
     {
-      badge: "HARDWARE TUNING",
-      badgeType: "success",
+      badge: "Hardware",
       title: "Hardware & Peripherals",
-      description: "Set up AirPods audio routing, YubiKey/DISA Purebred, and multi-monitor Retina resolution.",
+      description: "AirPods audio routing with SoundSource, YubiKey Purebred setup, and Retina scaling.",
       href: "/avd-mac-tricks/hardware/airpods-soundsource/",
-      ctaText: "Hardware Guides →",
-      icon: "🎧"
+      ctaText: "Hardware Guides →"
     }
   ]}
 />

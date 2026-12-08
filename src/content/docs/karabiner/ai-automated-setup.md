@@ -1,24 +1,24 @@
 ---
-title: "Super Double Ninja Power User Extreme: Vibe-Coding Karabiner with Antigravity & AI"
-description: How to hook Google Antigravity and Gemini Pro directly into your macOS system to write, test, and deploy Karabiner modifications hands-free.
+title: "AI-Assisted Config Tweaking (Antigravity & Gemini)"
+description: How I use Antigravity and Gemini to write, test, and reload Karabiner JSON rules without hand-editing syntax.
 lastMajorUpdate: "2026-10-09"
 updateBadge: "NEW"
-updateSummary: "Vibe-coding Karabiner modifications with Antigravity & Gemini Pro"
+updateSummary: "Using Antigravity & Gemini to edit and reload Karabiner rules"
 ---
 
-:::caution[Level: Extreme Power User]
-This method gives an agentic AI coding environment permission to view, edit, and test configuration files directly on your Mac. If you are comfortable working in Terminal and want to skip hours of manual JSON debugging, this is the holy grail.
+:::note[Optional Advanced Workflow]
+This gives an AI coding tool permission to inspect and edit config files inside `~/.config/karabiner/` on your Mac. I am not a developer, and this is honestly how I maintain almost all of the Karabiner rules on this site without spending hours chasing missing commas.
 :::
 
-## Why We Built It This Way
+## Why I Started Doing It This Way
 
-Writing Karabiner-Elements JSON manually is notoriously tedious:
-1. You write a rule with complex conditions (`frontmost_application_if`, `variable_if`, `lazy`, `to_after_key_up`).
-2. You save the file to `~/.config/karabiner/assets/complex_modifications/`.
-3. You open Karabiner Settings, remove the old rule, add the updated rule, switch to Windows App, and test if your shortcut works without popping the Start Menu.
-4. If a single comma or scancode is wrong, nothing happens—and you repeat the cycle.
+Writing Karabiner-Elements JSON by hand gets tedious fast:
+1. You write a rule with nested conditions (`frontmost_application_if`, `variable_if`, `lazy`, `to_after_key_up`).
+2. You save it to `~/.config/karabiner/assets/complex_modifications/`.
+3. You open Karabiner Settings, remove the old rule, add the updated one, jump over to Windows App, and test whether it worked.
+4. If one comma or keycode name is off, nothing happens—and you start over.
 
-Instead of doing that manual dance, **we automated the entire process using Antigravity and Gemini Pro**.
+Instead of doing that dance manually, **I use Antigravity with Gemini Pro to inspect my live config, write the JSON, and reload it in place**.
 
 ---
 

@@ -1,26 +1,26 @@
 ---
 title: Native Swift Text Typer (No Stuck Keys)
-description: Replace fragile System Events AppleScripts and dropped-Shift KM typing with native CoreGraphics Swift binaries (type_avd_text & type_alt_code) built specifically for Windows App (AVD).
+description: Replace fragile System Events AppleScripts and dropped-Shift KM typing with native CoreGraphics Swift binaries (type_avd_text & type_alt_code) built for Windows App (AVD).
 lastMajorUpdate: "2026-12-08"
 updateBadge: "NEW"
 updateSummary: "Added native CoreGraphics Swift typing helpers (type_avd_text & type_alt_code) that eliminate post-sleep stuck Option keys and dropped uppercase Shift letters in Windows App"
 ---
 
-If you use Keyboard Maestro to expand work emails (like `first.m.last.civ@army.mil`), complex mixed-case credentials, or clipboard snippets inside **Microsoft Windows App (AVD)**, you have almost certainly run into two maddening RDP bugs:
+If you use Keyboard Maestro to expand work emails (like `first.m.last.civ@army.mil`), mixed-case logins, or clipboard snippets inside **Microsoft Windows App**, you have probably hit at least one of these three RDP headaches:
 
-1. **The Post-Sleep "Stuck Option Key" Lockup:** AppleScripts that call `tell application "System Events" to key down option ... key up option` can **hang indefinitely** after waking your Mac from overnight sleep. When the macro hangs or gets canceled mid-flight, macOS WindowServer stays **permanently latched with `Option` held down system-wide**—typing `a` triggers `⌥A`, typing `e` triggers `⌥E`, and even quitting Keyboard Maestro will not release it!
-2. **Uppercase Letters Dropping to Lowercase:** Keyboard Maestro's built-in `Insert Text by Typing` sends `Shift` too quickly (or via Unicode events missing the macOS device-dependent Left Shift bit). Windows App silently drops the `Shift` modifier, turning `MyP@ssw0rd!` into `myp2ssw0rd1`.
-3. **Top-Row Alt-Code Hotkey Collisions:** Sending top-row digits while holding `Option` (`key down option` + `keystroke "064"`) can accidentally trigger global Alfred or macOS shortcuts bound to `⌥ + 1`, `⌥ + 2`, or `⌥ + D`, ripping focus right out of Windows App mid-macro.
+1. **The post-sleep stuck `Option` key:** For a long time I used AppleScripts calling `tell application "System Events" to key down option ... key up option` to type `@`. After waking my MacBook from overnight sleep, `System Events` would occasionally hang mid-script. Canceling the macro left macOS WindowServer thinking `Option` was permanently held down—pressing `a` launched my `⌥A` Alfred shortcut, pressing `e` opened Finder, and even quitting Keyboard Maestro didn't clear it.
+2. **Uppercase letters dropping to lowercase:** Keyboard Maestro's built-in `Insert Text by Typing` fires `Shift` too fast (or without the device-dependent Left Shift bit). Windows App quietly drops `Shift` and turns mixed-case text into all lowercase.
+3. **Top-row Alt-codes colliding with Alfred:** Holding `Option` while sending top-row digits (`064`, `002D`) can accidentally fire Alfred hotkeys bound to `⌥ + 2` or `⌥ + D`, pulling focus out of Windows App mid-snippet.
 
-:::tip[The Permanent Engineering Fix]
-Instead of fighting AppleScript IPC timeouts or `System Events`, we built two tiny, zero-dependency **native Swift CoreGraphics binaries**—`type_avd_text` and `type_alt_code`—that post hardware-accurate `CGEvent` keystrokes directly to the HID tap with guaranteed modifier cleanup.
+:::tip[What Finally Fixed It]
+Instead of fighting `System Events` timeouts, I put together two small, zero-dependency **native Swift CoreGraphics helpers**—`type_avd_text` and `type_alt_code`—that post hardware-accurate `CGEvent` keystrokes directly and always clean up modifiers before exiting.
 :::
 
 ---
 
 ## How the Native CoreGraphics Engine Works
 
-Windows App (RDC) is unusually strict about low-level macOS keyboard flags. Through live HID debugging, we discovered **four exact rules** that make remote typing 100% reliable:
+Windows App is surprisingly picky about low-level macOS modifier flags. Through live testing, four small details turned out to make all the difference:
 
 <div class="diagram-container">
   <div class="diagram-header">
@@ -51,7 +51,7 @@ Windows App (RDC) is unusually strict about low-level macOS keyboard flags. Thro
   <div class="diagram-split">
     <div class="split-card tip-card">
       <div class="split-card-header">
-        <span>🔠 Uppercase Letters (A–Z)</span>
+        <span>Uppercase Letters (A–Z)</span>
       </div>
       <p style="margin: 0; font-size: 0.85rem; color: var(--sl-color-gray-2);">
         Sends explicit device-dependent <strong>Left Shift</strong> (<code>0x00020002</code> / <code>NX_DEVICELSHIFTKEYMASK</code>) with a 30ms hold before the letter key so Windows App never drops Shift.
@@ -59,7 +59,7 @@ Windows App (RDC) is unusually strict about low-level macOS keyboard flags. Thro
     </div>
     <div class="split-card success-card">
       <div class="split-card-header">
-        <span>🔣 Shifted Symbols (!@#$%^&amp;*)</span>
+        <span>Shifted Symbols (!@#$%^&amp;*)</span>
       </div>
       <p style="margin: 0; font-size: 0.85rem; color: var(--sl-color-gray-2);">
         Sends explicit device-dependent <strong>Left Alt</strong> (<code>0x00080020</code> / <code>NX_DEVICELALTKEYMASK</code>) + true <strong>Numpad</strong> keycodes (<code>82–92</code>) with zero Unicode overrides—never colliding with top-row Alfred <code>⌥+1</code>/<code>⌥+2</code> hotkeys.
@@ -91,7 +91,7 @@ Windows App (RDC) is unusually strict about low-level macOS keyboard flags. Thro
 
 ## One-Line Compile & Install
 
-Because we distribute clean, readable Swift source code and compile it locally on your Mac with Apple's built-in `swiftc`, the binaries automatically match your CPU architecture (Apple Silicon or Intel) and avoid macOS Gatekeeper quarantine prompts:
+Because I share the plain Swift source files and compile them locally with Apple's built-in `swiftc`, the binaries match your Mac's CPU (Apple Silicon or Intel) and won't trigger macOS Gatekeeper warnings:
 
 ```bash title="Terminal"
 curl -fsSL https://raw.githubusercontent.com/gedeyenite/avd-mac-tricks/master/public/install-avd-typers.sh | bash
@@ -176,28 +176,29 @@ osascript -e 'tell application "System Events" to key up option'
 
 ---
 
-<div class="graduation-guide-container">
-  <div class="graduation-eyebrow">🚀 NEXT UP IN YOUR AUTOMATION SUITE</div>
-  <h3 class="graduation-title">Put Your Native Swift Typer to Work</h3>
-  <p class="graduation-subtitle">Pair these CoreGraphics helpers with our clipboard and split-context recipes for rock-solid typing across every remote app.</p>
+<aside class="graduation-guide-container" aria-label="Related guides">
+  <div class="graduation-header">
+    <div class="graduation-eyebrow">Keep Reading</div>
+    <h3 class="graduation-title">Where to use these helpers next</h3>
+  </div>
   <div class="graduation-cards">
     <div class="graduation-card">
-      <div class="graduation-card-badge badge-purple">RECOMMENDED NEXT</div>
-      <h4>📋 Rock-Solid Remote Pasting (⌥⌘V)</h4>
-      <p>Combine clipboard sanitization filters with <code>pbpaste | type_avd_text</code> for flawless Mac-to-AVD pasting.</p>
-      <a href="/avd-mac-tricks/keyboard-maestro/paste-to-avd/" class="graduation-card-btn">Configure Remote Pasting →</a>
+      <div class="graduation-card-badge">Clipboard</div>
+      <h4>Remote Pasting (⌥⌘V)</h4>
+      <p>Combine clipboard sanitization filters with <code>pbpaste | type_avd_text</code> for clean Mac-to-AVD pasting.</p>
+      <a href="/avd-mac-tricks/keyboard-maestro/paste-to-avd/" class="graduation-card-btn">Read pasting guide →</a>
     </div>
     <div class="graduation-card">
-      <div class="graduation-card-badge badge-primary">CONTEXT AWARE</div>
-      <h4>🔀 Smart Split Macros (macOS vs AVD)</h4>
-      <p>Use one text trigger for both macOS and Windows App—automatically routing AVD input through <code>type_avd_text</code>.</p>
-      <a href="/avd-mac-tricks/keyboard-maestro/context-aware-macros/" class="graduation-card-btn">Explore Split Macros →</a>
+      <div class="graduation-card-badge">Context-Aware</div>
+      <h4>Smart Split Macros</h4>
+      <p>Use one text trigger for both macOS and Windows App—routing AVD typing through <code>type_avd_text</code>.</p>
+      <a href="/avd-mac-tricks/keyboard-maestro/context-aware-macros/" class="graduation-card-btn">Explore split macros →</a>
     </div>
     <div class="graduation-card">
-      <div class="graduation-card-badge badge-amber">TROUBLESHOOTING</div>
-      <h4>🛠️ Troubleshooting &amp; FAQ</h4>
-      <p>Diagnose stuck modifier keys, post-reboot Karabiner auto-start, and AVD profile container errors.</p>
-      <a href="/avd-mac-tricks/reference/troubleshooting/" class="graduation-card-btn">View Troubleshooting FAQ →</a>
+      <div class="graduation-card-badge">Reference</div>
+      <h4>Troubleshooting &amp; FAQ</h4>
+      <p>Fixes for stuck modifier keys, post-reboot Karabiner auto-start, and AVD profile container errors.</p>
+      <a href="/avd-mac-tricks/reference/troubleshooting/" class="graduation-card-btn">View troubleshooting →</a>
     </div>
   </div>
-</div>
+</aside>

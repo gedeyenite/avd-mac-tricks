@@ -3,10 +3,10 @@ title: Left vs. Right Command Split
 description: How remapping Left Command to Control while leaving Right Command untouched solves the Start Menu bug while preserving Windows shortcuts.
 ---
 
-The core breakthrough of this setup is the **asymmetric split** between your left and right Command keys.
+The trick that makes this whole setup click is splitting your left and right Command keys into two different jobs.
 
-:::tip[🥷 Automated Setup Option]
-Rather than hand-crafting or tweaking DriverKit rules yourself, see how to automate Karabiner modifications using Antigravity and Gemini Pro in the **[Super Double Ninja Power User Extreme Setup](/avd-mac-tricks/karabiner/ai-automated-setup/)**. *(Note: Requires an AI subscription or API tier).*
+:::tip[Prefer Not to Edit JSON by Hand?]
+I don't hand-edit Karabiner JSON anymore either. See [AI-Assisted Config Tweaking](/avd-mac-tricks/karabiner/ai-automated-setup/) for how I use Antigravity and Gemini to write and reload rules for me.
 :::
 
 ---
@@ -54,53 +54,33 @@ If the general `Left Command -> Control` rule sat at the top of the file:
 
 By putting specific combo rules (arrows, tab, space) **above** the catch-all, combos are intercepted first, and any remaining single <kbd>⌘</kbd> strokes safely fall through to `Control`.
 
-<div class="graduation-guide-container">
+<aside class="graduation-guide-container" aria-label="Related guides">
   <div class="graduation-header">
-    <div class="graduation-eyebrow">
-      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
-        <polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"></polygon>
-      </svg>
-      <span>Next Step in Karabiner Rules</span>
-    </div>
-    <h3 class="graduation-title">⌨️ Modifiers Mastered! Where Should You Go Next?</h3>
-    <p class="graduation-subtitle">Now that you understand the Left/Right Command split, explore the combo rules that sit above it:</p>
+    <div class="graduation-eyebrow">Keep Reading</div>
+    <h3 class="graduation-title">Next rules in the Karabiner stack</h3>
+    <p class="graduation-subtitle">Once the Left/Right Command split makes sense, here are the combo rules that sit above it:</p>
   </div>
 
   <div class="graduation-grid">
     <div class="graduation-card">
-      <span class="graduation-card-badge">NEXT RULE</span>
-      <h4 class="graduation-card-title">
-        <span class="card-icon">📐</span>
-        <span>Window Snapping & Hopping</span>
-      </h4>
-      <p class="graduation-card-desc">See how ⌘ + Arrows and ⇧ + ⌘ + Arrows snap Windows 11 windows and hop multi-monitor setups.</p>
-      <a href="/avd-mac-tricks/karabiner/window-snapping/" class="graduation-card-btn">
-        <span>Window Snapping Guide →</span>
-      </a>
+      <span class="graduation-card-badge">Next Rule</span>
+      <h4 class="graduation-card-title">Window Snapping &amp; Display Hopping</h4>
+      <p class="graduation-card-desc">Snap Windows 11 apps with ⌘ + Arrows and throw windows across monitors with ⇧ + ⌘ + Arrows.</p>
+      <a href="/avd-mac-tricks/karabiner/window-snapping/" class="graduation-card-btn">Window Snapping Guide →</a>
     </div>
 
     <div class="graduation-card">
-      <span class="graduation-card-badge badge-purple">APP SWITCHING</span>
-      <h4 class="graduation-card-title">
-        <span class="card-icon">🔀</span>
-        <span>Cmd + Tab Window Switcher</span>
-      </h4>
-      <p class="graduation-card-desc">Fix the dreaded bug where Cmd + Tab gets swallowed by macOS instead of cycling Windows applications.</p>
-      <a href="/avd-mac-tricks/karabiner/cmd-tab-switcher/" class="graduation-card-btn">
-        <span>App Switcher Guide →</span>
-      </a>
+      <span class="graduation-card-badge">App Switching</span>
+      <h4 class="graduation-card-title">Cmd + Tab App Switcher</h4>
+      <p class="graduation-card-desc">Keep Cmd + Tab cycling apps inside Windows instead of jumping back out to macOS.</p>
+      <a href="/avd-mac-tricks/karabiner/cmd-tab-switcher/" class="graduation-card-btn">App Switcher Guide →</a>
     </div>
 
     <div class="graduation-card">
-      <span class="graduation-card-badge badge-success">ALL RULES IN ONE</span>
-      <h4 class="graduation-card-title">
-        <span class="card-icon">⚡</span>
-        <span>Complete Config JSON</span>
-      </h4>
-      <p class="graduation-card-desc">Deploy all rules together in the verified execution order with one copy-paste or download.</p>
-      <a href="/avd-mac-tricks/karabiner/complete-config/" class="graduation-card-btn btn-success">
-        <span>View Complete Config →</span>
-      </a>
+      <span class="graduation-card-badge">Full Config</span>
+      <h4 class="graduation-card-title">Complete Karabiner JSON</h4>
+      <p class="graduation-card-desc">Grab all the rules already ordered properly so you don't have to assemble them by hand.</p>
+      <a href="/avd-mac-tricks/karabiner/complete-config/" class="graduation-card-btn">View Complete Config →</a>
     </div>
   </div>
-</div>
+</aside>

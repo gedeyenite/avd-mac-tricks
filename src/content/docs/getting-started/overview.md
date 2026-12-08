@@ -1,16 +1,20 @@
 ---
-title: Introduction & Architecture
-description: Understand the challenge of using Microsoft Windows App (Remote Desktop) on macOS and how our solution works.
+title: How This Setup Works
+description: Why Microsoft Windows App fights macOS keyboard habits and how I split the fix between Karabiner-Elements and Keyboard Maestro.
 ---
 
-Working across **macOS** and **Azure Virtual Desktop (AVD) / Windows 365 / Remote Desktop** via Microsoft's official **Windows App** (`com.microsoft.rdc.macos`) presents severe ergonomic friction. 
+Using **Microsoft Windows App** (`com.microsoft.rdc.macos`) to work inside Azure Virtual Desktop (AVD) or Windows 365 on a Mac creates a surprising amount of everyday friction.
 
-Your physical keyboard sends macOS modifier signals, but the remote session expects Windows keystrokes. Worse, the client application hooks keystrokes in a way that creates bizarre, focus-stealing bugs.
+Your keyboard sends macOS modifier signals, the remote Windows session expects Windows keys, and Windows App intercepts raw keypresses early enough to cause annoying focus-stealing bugs (like popping open the Start menu whenever you brush the Command key).
 
-This guide provides the **exact architecture** to eliminate that friction completely.
+Here is the two-layer setup I settled on to stop fighting the keyboard.
 
-:::tip[New to Government Telework or AVD?]
-If you are an absolute beginner looking for basic hardware requirements (CAC readers, adapters) and step-by-step setup instructions without the low-level code, start with **[The "Weak-Kneed" Guide: Zero to Remote Work on macOS](/avd-mac-tricks/getting-started/weak-kneed-guide/)**!
+:::note[Before You Start — Backups & YMMV]
+Every Mac setup is a little different—macOS versions, external keyboards, and corporate/DoD policies can all change how a rule behaves. Before importing any Karabiner config or Keyboard Maestro macro from this site, make a quick backup of your `~/.config/karabiner/` folder and run **File → Export → Export All Macros as Archive…** in Keyboard Maestro so you can always roll back in seconds.
+:::
+
+:::tip[Just Trying to Get Connected First?]
+If you haven't set up your CAC reader or logged into AVD yet and don't want to look at JSON or DriverKit rules today, start with **[The "Weak-Kneed" Guide](/avd-mac-tricks/getting-started/weak-kneed-guide/)**.
 :::
 
 ---

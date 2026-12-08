@@ -21,11 +21,11 @@ If you landed on this site, saw pages discussing low-level scancodes, DriverKit 
 
 This guide is your plain-English, zero-to-hero roadmap. Follow these five checkpoints to get your Mac connected to your government desktop securely, cleanly, and without tearing your hair out.
 
-<div style="margin: 2rem 0;">
+<div style="margin: 1.75rem 0;">
   <img 
     src="/avd-mac-tricks/images/weak-kneed-roadmap.jpg" 
     alt="The Weak-Kneed Guide: Zero to Remote Work on macOS Infographic" 
-    style="width: 100%; height: auto; border-radius: 14px; box-shadow: 0 12px 36px rgba(0, 0, 0, 0.35); border: 1px solid rgba(56, 189, 248, 0.25);"
+    style="width: 100%; height: auto; border-radius: 8px; border: 1px solid var(--mac-border);"
   />
 </div>
 
@@ -84,9 +84,9 @@ If you have a modern Mac laptop with only USB-C/Thunderbolt ports and a standard
 When you receive your onboarding instructions, they might give you a web link (e.g., `client.wvd.azure.us` or `rdweb.wvd.microsoft.com`). Opening this in Safari, Chrome, or Edge allows you to see a remote desktop inside a browser tab.
 
 **Do not rely on the browser client for daily work:**
-* ❌ **No Direct Smart Card Signing**: You cannot digitally sign PDFs in Adobe Acrobat Reader inside the browser session.
-* ❌ **Broken Audio Routing**: Teams meetings suffer from high latency and mic dropouts.
-* ❌ **Clipboard Conflicts**: Copying and pasting large files or formatted text is severely crippled.
+* **No Direct Smart Card Signing:** You cannot digitally sign PDFs in Adobe Acrobat Reader inside the browser session.
+* **Broken Audio Routing:** Teams meetings suffer from high latency and mic dropouts.
+* **Clipboard Conflicts:** Copying and pasting large files or formatted text is severely crippled.
 
 ### The Real Client: Microsoft Windows App
 Instead, install Microsoft's native macOS desktop client directly from Apple:
@@ -135,7 +135,7 @@ Once Windows App is open, you need to connect it to your organization's Azure Vi
       <p style="margin: 0 0 0.5rem 0; font-weight: 600;">You have not subscribed to any workspaces yet.</p>
       <p style="margin: 0; font-size: 0.85rem; color: var(--sl-color-gray-3);">Click the <strong>+</strong> icon in the toolbar or click below to connect your DoD account.</p>
       <div class="mock-action-highlight">
-        <span>👉 Click: [ + ] > Add Workspace</span>
+        <span>Click: [ + ] &gt; Add Workspace</span>
       </div>
     </div>
   </div>
@@ -173,12 +173,12 @@ By default, Windows App may launch with non-Retina scaling or restrict you to a 
   2. Click the three dots (**`...`**) in the corner and select **Configure**.
   3. Check the box for **"Use custom settings"**.
   4. Toggle **"Optimize for Retina displays"** on, and check **"Use all monitors"** if you have external screens attached.
-  *(See our full [Multi-Monitor & Retina Guide](/avd-mac-tricks/hardware/multi-monitor-retina/) for complete details).*
+  *(See my [Multi-Monitor & Retina Guide](/avd-mac-tricks/hardware/multi-monitor-retina/) for the full walkthrough).*
 
 ### Friction 2: "My AirPods aren't playing remote sound!"
 If you launch your remote session and *then* connect your AirPods, Windows App leaves audio blasting through your Mac's internal speakers.
 * **The Quick Fix for Today**: Always connect your AirPods to your Mac **before** double-clicking your remote desktop card.
-* **The Permanent Fix**: Use **SoundSource** to dynamically force audio to your AirPods mid-session without restarting. See our comprehensive [AirPods Routing Guide](/avd-mac-tricks/hardware/airpods-soundsource/).
+* **The Permanent Fix**: Use **SoundSource** to dynamically force audio to your AirPods mid-session without restarting. See my [AirPods Routing Guide](/avd-mac-tricks/hardware/airpods-soundsource/).
 
 ### Friction 3: "Why doesn't Command + C copy anything?!"
 On macOS, your thumb naturally rests on the <kbd>⌘ Command</kbd> key for <kbd>⌘C</kbd> (Copy) and <kbd>⌘V</kbd> (Paste). But Windows expects the <kbd>Ctrl</kbd> key. 
@@ -193,23 +193,23 @@ You have conquered the hardware, installed the right client, subscribed to your 
 
 Now comes the fun part: **making Windows obey your Mac muscle memory.**
 
-When you are ready to eliminate the keyboard friction and make remote Windows feel like a native Mac application, proceed through our three progressive power-up levels:
+When you are ready to fix the keyboard friction and make remote Windows behave like a Mac, you can pick up whichever upgrades matter most to you:
 
 <CardGrid>
-  <Card title="Level 1: Fix Copy & Paste (Karabiner)" icon="laptop">
-    Install our ready-to-go **Karabiner-Elements** configuration. It maps Left <kbd>⌘</kbd> to <kbd>Ctrl</kbd> inside Windows App so your natural Mac shortcuts (<kbd>⌘C</kbd>, <kbd>⌘V</kbd>, <kbd>⌘Z</kbd>, <kbd>⌘A</kbd>) work effortlessly.
+  <Card title="Level 1: Fix Copy & Paste (Karabiner)">
+    Install my **Karabiner-Elements** config. It maps Left <kbd>⌘</kbd> to <kbd>Ctrl</kbd> inside Windows App so your Mac shortcuts (<kbd>⌘C</kbd>, <kbd>⌘V</kbd>, <kbd>⌘Z</kbd>, <kbd>⌘A</kbd>) work naturally.
     <p class="card-link"><a href="/avd-mac-tricks/karabiner/complete-config/">Get the Karabiner Config →</a></p>
   </Card>
-  <Card title="Level 2: AirPods Routing (SoundSource)" icon="external">
-    Stop worrying about connecting headphones before launching. Route remote audio directly to your AirPods dynamically, even mid-Teams call.
+  <Card title="Level 2: AirPods Routing (SoundSource)">
+    Stop worrying about connecting headphones before launching. Route remote audio straight to your AirPods on the fly, even mid-Teams call.
     <p class="card-link"><a href="/avd-mac-tricks/hardware/airpods-soundsource/">Read AirPods Routing Guide →</a></p>
   </Card>
-  <Card title="Level 3: Ditch the Physical CAC (YubiKey)" icon="star">
-    Tired of carrying a plastic card and reader? Enroll a hardware **YubiKey** with DoD Purebred derived credentials for ultra-portable, one-touch login.
+  <Card title="Level 3: Ditch the Physical CAC (YubiKey)">
+    Tired of carrying a plastic card and reader? Enroll a **YubiKey** with DoD Purebred derived credentials for quick, portable login.
     <p class="card-link"><a href="/avd-mac-tricks/hardware/yubikey-purebred/">Read YubiKey Purebred Guide →</a></p>
   </Card>
-  <Card title="Level 4: Supercharged Automations (Keyboard Maestro)" icon="puzzle">
-    Ready for power tools? Automate rock-solid remote pasting (<kbd>⌥⌘V</kbd>), Teams status routines, and smart context-aware macros.
+  <Card title="Level 4: Keyboard Maestro Automations">
+    Ready for power tools? Set up reliable remote pasting (<kbd>⌥⌘V</kbd>), Teams shortcuts, and smart split macros.
     <p class="card-link"><a href="/avd-mac-tricks/keyboard-maestro/overview/">Explore Keyboard Maestro →</a></p>
   </Card>
 </CardGrid>
@@ -220,43 +220,37 @@ When you are ready to eliminate the keyboard friction and make remote Windows fe
 
 | Step | Action | Status |
 | :--- | :--- | :--- |
-| **1. Hardware** | Plug in a native CCID card reader (Identiv or Belkin) using a direct cable/adapter. | ✅ Ready |
-| **2. App** | Install official **Windows App** from the Mac App Store (skip the web browser). | ✅ Ready |
-| **3. Account** | Click **Add Workspace**, enter your `@army.mil` or agency email, and sign in with your CAC. | ✅ Ready |
-| **4. Display** | Check **"Optimize for Retina displays"** under Custom Settings. | ✅ Ready |
-| **5. Muscle Memory** | Import the **Karabiner-Elements** rules when you are ready for native Mac shortcuts. | 🚀 Next Level |
+| **1. Hardware** | Plug in a native CCID card reader (Identiv or Belkin) using a direct cable/adapter. | Ready |
+| **2. App** | Install official **Windows App** from the Mac App Store (skip the web browser). | Ready |
+| **3. Account** | Click **Add Workspace**, enter your `@army.mil` or agency email, and sign in with your CAC. | Ready |
+| **4. Display** | Check **"Optimize for Retina displays"** under Custom Settings. | Ready |
+| **5. Muscle Memory** | Import the **Karabiner-Elements** rules when you are ready for native Mac shortcuts. | Optional |
 
 <GraduationGuide
-  eyebrow="Mission Accomplished"
-  title="🎉 You're Connected! Where Should You Go Next?"
-  subtitle="Your base connection is rock-solid. Choose your next upgrade based on your daily work style:"
+  eyebrow="Keep Reading"
+  title="You're connected — what to tackle next"
+  subtitle="Once your basic connection is stable, these are the upgrades that made the biggest day-to-day difference for me:"
   steps={[
     {
-      badge: "RECOMMENDED NEXT STEP",
-      badgeType: "primary",
+      badge: "Step 1",
       title: "Fix Mac Muscle Memory (Karabiner)",
-      description: "Remap Left ⌘ to Control and fix ⌘C, ⌘V, ⌘Z, and ⌘A inside Windows so your Mac brain stays happy.",
+      description: "Map Left ⌘ to Control so ⌘C, ⌘V, ⌘Z, and ⌘A work inside Windows without popping the Start menu.",
       href: "/avd-mac-tricks/karabiner/complete-config/",
-      ctaText: "Get Karabiner Config →",
-      icon: "⚡"
+      ctaText: "Get the Karabiner Config →"
     },
     {
-      badge: "AUDIO & CALLS",
-      badgeType: "purple",
+      badge: "Audio",
       title: "AirPods Routing (SoundSource)",
-      description: "Eliminate remote Teams audio crashes, route sound seamlessly on the fly, and prevent Wi-Fi stutter.",
+      description: "Fix remote Teams audio routing on the fly without restarting Windows App.",
       href: "/avd-mac-tricks/hardware/airpods-soundsource/",
-      ctaText: "AirPods Guide →",
-      icon: "🎧"
+      ctaText: "AirPods Guide →"
     },
     {
-      badge: "INTERACTIVE PREVIEW",
-      badgeType: "success",
-      title: "Shortcuts Cheat Sheet HUD",
-      description: "Test drive our floating Heads-Up Display simulator in your browser before remapping your keyboard.",
+      badge: "Reference",
+      title: "Shortcuts Cheat Sheet",
+      description: "Preview the floating ⌘+? shortcut reference right in your browser before touching any configs.",
       href: "/avd-mac-tricks/reference/cheat-sheet/",
-      ctaText: "Try Simulator →",
-      icon: "⌨️"
+      ctaText: "Open Cheat Sheet →"
     }
   ]}
 />

@@ -32,18 +32,18 @@ In Keyboard Maestro, create a macro in a group set to *Available in all applicat
   <div class="diagram-split">
     <div class="split-card success-card">
       <div class="split-card-header">
-        <span>🪟 THEN (Inside Remote Session)</span>
+        <span>THEN (Inside Windows App)</span>
       </div>
       <p style="margin: 0; font-size: 0.85rem; color: var(--sl-color-gray-2);">
-        Execute Remote AVD Action (e.g. simulate keystrokes, type DoD enterprise email, format Windows paths).
+        Run the remote AVD action (simulate keystrokes via <code>type_avd_text</code>, type work email, format Windows paths).
       </p>
     </div>
     <div class="split-card tip-card">
       <div class="split-card-header">
-        <span>🍎 ELSE (Native macOS)</span>
+        <span>ELSE (Native macOS)</span>
       </div>
       <p style="margin: 0; font-size: 0.85rem; color: var(--sl-color-gray-3);">
-        Execute Local macOS Action (e.g. system clipboard, native Mac notification, local script).
+        Run the local Mac action (system clipboard, Mac email, or local script).
       </p>
     </div>
   </div>
@@ -58,7 +58,7 @@ In Keyboard Maestro, create a macro in a group set to *Available in all applicat
 * **When in macOS (Chrome, Mail):** Types your personal or contractor email (e.g. `yourname@gmail.com`).
 
 :::tip[Avoid Dropped Uppercase & Stuck Option Keys Inside Windows App]
-Inside the **THEN (Windows App)** branch, avoid Keyboard Maestro's built-in `Insert Text by Typing` (which can drop `Shift` on uppercase letters over RDP) and avoid `System Events` `key down option` AppleScripts (which can hang after overnight sleep). Instead, pipe the string through our **[Native Swift Text Typer (`type_avd_text`)](/avd-mac-tricks/keyboard-maestro/native-swift-typer/)** or inject `@` via `type_alt_code 064`!
+Inside the **THEN (Windows App)** branch, I stopped using Keyboard Maestro's built-in `Insert Text by Typing` (which drops `Shift` on uppercase letters over RDP) and `System Events` `key down option` AppleScripts (which can hang after overnight sleep). Piping the text through the **[Native Swift Text Typer (`type_avd_text`)](/avd-mac-tricks/keyboard-maestro/native-swift-typer/)**—or injecting `@` with `type_alt_code 064`—has been completely reliable.
 :::
 
 ### 2. ISO Date & Timestamp Insertion (`;;date`)
